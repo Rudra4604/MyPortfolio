@@ -116,7 +116,7 @@ function Projects() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-all duration-300 cursor-none ${
+                className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-all duration-300 ${
                   activeCategory === cat.id
                     ? "bg-charcoal border-charcoal text-warm-beige shadow-sm"
                     : "bg-warm-white border-muted-brown/15 text-charcoal/70 hover:border-muted-brown/30"
@@ -200,7 +200,7 @@ function Projects() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-charcoal/70 hover:text-charcoal cursor-none"
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-charcoal/70 hover:text-charcoal"
                       >
                         View Repository
                         <ArrowUpRight className="w-3.5 h-3.5" />

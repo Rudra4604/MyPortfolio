@@ -145,7 +145,7 @@ function Hero() {
             onClick={() => scrollTo("projects")}
             whileHover={{ scale: 1.025 }}
             whileTap={{ scale: 0.975 }}
-            className="w-full sm:w-auto px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-none"
+            className="w-full sm:w-auto px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-all duration-300 shadow-md flex items-center justify-center gap-2"
           >
             Explore Projects
             <ArrowDown className="w-4 h-4" />
@@ -158,7 +158,7 @@ function Hero() {
             ref={resumeRef}
             whileHover={{ scale: 1.025 }}
             whileTap={{ scale: 0.975 }}
-            className="w-full sm:w-auto px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white hover:bg-soft-cream border border-muted-brown/10 rounded-full transition-all duration-300 flex items-center justify-center gap-2 cursor-none"
+            className="w-full sm:w-auto px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white hover:bg-soft-cream border border-muted-brown/10 rounded-full transition-all duration-300 flex items-center justify-center gap-2"
           >
             View Resume
             <FileText className="w-4 h-4 text-charcoal/80" />
@@ -172,7 +172,7 @@ function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.5 }}
         onClick={() => scrollTo("about")}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs font-medium uppercase tracking-widest text-charcoal/40 cursor-none"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs font-medium uppercase tracking-widest text-charcoal/40"
       >
         <span>Scroll</span>
         <motion.div

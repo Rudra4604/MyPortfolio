@@ -108,7 +108,7 @@ function Skills() {
                     key={sIdx}
                     whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                     transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250 cursor-none"
+                    className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250"
                   >
                     <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
                     <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
@@ -147,7 +147,7 @@ function Skills() {
                     key={sIdx}
                     whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                     transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-all duration-250 cursor-none"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-all duration-250"
                   >
                     <Icon className="w-4 h-4 text-charcoal/65 flex-shrink-0" />
                     <span className="text-xs font-bold text-charcoal/80">{skill.name}</span>
@@ -212,7 +212,7 @@ function Skills() {
                       key={sIdx}
                       whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                       transition={{ duration: 0.25 }}
-                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250 cursor-none"
+                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250"
                     >
                       <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
                       <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>

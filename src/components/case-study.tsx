@@ -59,7 +59,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full border border-muted-brown/10 hover:bg-soft-cream/60 text-charcoal/60 hover:text-charcoal transition-colors cursor-none focus:outline-none"
+            className="p-2 rounded-full border border-muted-brown/10 hover:bg-soft-cream/60 text-charcoal/60 hover:text-charcoal transition-colors focus:outline-none"
             aria-label="Close Case Study"
           >
             <X className="w-5 h-5" />
@@ -436,7 +436,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
                   href={isSecureU ? "https://github.com/Rudra4604/SecureU" : "https://github.com/Rudra4604/AuraBeautyAI"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-charcoal hover:text-subtle-gold block truncate cursor-none"
+                  className="font-bold text-charcoal hover:text-subtle-gold block truncate"
                 >
                   {isSecureU ? "Rudra4604/SecureU" : "Rudra4604/AuraBeautyAI"}
                 </a>
@@ -465,7 +465,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
               href={isSecureU ? "https://github.com/Rudra4604/SecureU" : "https://github.com/Rudra4604/AuraBeautyAI"}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors cursor-none focus:outline-none"
+              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors focus:outline-none"
             >
               View Code
             </a>
@@ -474,7 +474,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
                 href="https://secure-u.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white border border-muted-brown/10 hover:bg-soft-cream rounded-full transition-colors cursor-none focus:outline-none"
+                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white border border-muted-brown/10 hover:bg-soft-cream rounded-full transition-colors focus:outline-none"
               >
                 Live Demo
               </a>
@@ -482,7 +482,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
           </div>
           <button
             onClick={onClose}
-            className="text-xs font-semibold uppercase tracking-widest text-charcoal/60 hover:text-charcoal cursor-none focus:outline-none"
+            className="text-xs font-semibold uppercase tracking-widest text-charcoal/60 hover:text-charcoal focus:outline-none"
           >
             Close Case Study
           </button>

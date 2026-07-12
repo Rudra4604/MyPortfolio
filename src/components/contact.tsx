@@ -77,7 +77,7 @@ function Contact() {
               <a
                 ref={emailButtonRef}
                 href={mailtoUrl}
-                className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 text-xs font-bold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-all duration-300 shadow-sm cursor-none select-none hover:-translate-y-0.5 hover:shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 text-xs font-bold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-all duration-300 shadow-sm select-none hover:-translate-y-0.5 hover:shadow-xs"
               >
                 <Mail className="w-4 h-4" />
                 <span>Send Email</span>
@@ -85,7 +85,7 @@ function Contact() {
               
               <button
                 onClick={handleCopyEmail}
-                className="w-full p-4 sm:p-5 bg-soft-cream/35 border border-muted-brown/10 hover:border-subtle-gold/40 hover:bg-soft-cream/70 rounded-2xl transition-all duration-300 flex flex-col items-center justify-center space-y-1 group relative cursor-none"
+                className="w-full p-4 sm:p-5 bg-soft-cream/35 border border-muted-brown/10 hover:border-subtle-gold/40 hover:bg-soft-cream/70 rounded-2xl transition-all duration-300 flex flex-col items-center justify-center space-y-1 group relative"
               >
                 <span className="text-sm font-semibold text-charcoal flex items-center gap-2 font-sans">
                   {copied ? (
@@ -116,7 +116,7 @@ function Contact() {
               href="/resume/Rudra_Prajapati_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-5 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between gap-5 hover:border-subtle-gold/45 hover:shadow-xs transition-all duration-300 group cursor-none"
+              className="p-5 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between gap-5 hover:border-subtle-gold/45 hover:shadow-xs transition-all duration-300 group"
             >
               <div className="space-y-2 flex-1">
                 <div className="flex items-center gap-1.5 text-charcoal/70">
@@ -187,7 +187,7 @@ function Contact() {
                 href="https://www.linkedin.com/in/rudra-prajapati-874277254"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between hover:border-subtle-gold/45 hover:bg-soft-cream/15 hover:-translate-y-0.5 hover:shadow-3xs transition-all duration-300 group cursor-none"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between hover:border-subtle-gold/45 hover:bg-soft-cream/15 hover:-translate-y-0.5 hover:shadow-3xs transition-all duration-300 group"
               >
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
@@ -202,7 +202,7 @@ function Contact() {
                 href="https://github.com/Rudra4604"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between hover:border-subtle-gold/45 hover:bg-soft-cream/15 hover:-translate-y-0.5 hover:shadow-3xs transition-all duration-300 group cursor-none"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl flex items-center justify-between hover:border-subtle-gold/45 hover:bg-soft-cream/15 hover:-translate-y-0.5 hover:shadow-3xs transition-all duration-300 group"
               >
                 <div className="flex items-center gap-2">
                   <div className="p-2 rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">

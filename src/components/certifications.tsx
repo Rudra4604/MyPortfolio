@@ -84,7 +84,7 @@ function Certifications() {
                     href={cert.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-brown hover:text-charcoal cursor-none group-hover:translate-x-0.5 transition-transform"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-brown hover:text-charcoal group-hover:translate-x-0.5 transition-transform"
                   >
                     View Certificate →
                   </a>

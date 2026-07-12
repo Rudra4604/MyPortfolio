@@ -98,7 +98,7 @@ function ProjectCard({
                 href={websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs cursor-none"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs"
               >
                 <Globe className="w-3.5 h-3.5" /> Live Demo
               </a>
@@ -108,7 +108,7 @@ function ProjectCard({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs cursor-none"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs"
               >
                 <Code2 className="w-3.5 h-3.5" /> GitHub Repository
               </a>

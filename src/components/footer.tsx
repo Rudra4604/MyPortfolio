@@ -12,7 +12,7 @@ function Footer() {
             href="https://github.com/Rudra4604"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-charcoal transition-colors cursor-none"
+            className="hover:text-charcoal transition-colors"
           >
             GitHub
           </a>
@@ -20,7 +20,7 @@ function Footer() {
             href="https://www.linkedin.com/in/rudra-prajapati-874277254"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-charcoal transition-colors cursor-none"
+            className="hover:text-charcoal transition-colors"
           >
             LinkedIn
           </a>

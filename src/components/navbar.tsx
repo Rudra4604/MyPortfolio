@@ -77,7 +77,7 @@ function Navbar() {
         {/* Logo */}
         <button
           onClick={() => scrollTo("hero")}
-          className="text-charcoal font-sans text-sm tracking-widest font-semibold hover:opacity-80 transition-opacity uppercase cursor-none"
+          className="text-charcoal font-sans text-sm tracking-widest font-semibold hover:opacity-80 transition-opacity uppercase"
         >
           RUDRA.DEV
         </button>
@@ -89,7 +89,7 @@ function Navbar() {
               key={item.id}
               onClick={() => scrollTo(item.id)}
               className={cn(
-                "relative py-1 text-charcoal/70 hover:text-charcoal transition-colors cursor-none",
+                "relative py-1 text-charcoal/70 hover:text-charcoal transition-colors",
                 activeSection === item.id && "text-charcoal font-medium"
               )}
             >
@@ -106,7 +106,7 @@ function Navbar() {
           <button
             ref={talkRef}
             onClick={() => scrollTo("contact")}
-            className="px-5 py-2 text-xs font-medium uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors cursor-none shadow-sm"
+            className="px-5 py-2 text-xs font-medium uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors shadow-sm"
           >
             Let&apos;s Talk
           </button>
