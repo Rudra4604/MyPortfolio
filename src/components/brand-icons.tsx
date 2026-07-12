@@ -90,22 +90,6 @@ export function TailwindIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
-export function DeloitteIcon({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M1.745 15.228h3.332v3.314H1.745zm4.81 0h3.33v3.314h-3.33zm4.81 0h3.332v3.314h-3.332zm4.81 0h3.332v3.314h-3.332zm-14.43-4.81H5.08v3.314H1.745zm4.81 0h3.33v3.314h-3.33zm4.81 0h3.332v3.314h-3.332zm4.81 0h3.332v3.314h-3.332zm-14.43-4.81H5.08v3.313H1.745zm4.81 0h3.33v3.313h-3.33zm4.81 0h3.332v3.313h-3.332zm9.62 9.62c0-.916.742-1.657 1.657-1.657a1.657 1.657 0 1 1-1.657 1.657z" />
-    </svg>
-  );
-}
-
-export function JpmorganIcon({ className = "w-5 h-5" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M2.4 20h3.6l1.2-6h5.4c3 0 4.8-1.8 4.8-4.8S15.6 4.4 12.6 4.4H4.8c-1.3 0-2.4 1.1-2.4 2.4V20zm12-10.8c0 1.2-.6 1.8-1.8 1.8H8.4l.6-3h3.6c1.2 0 1.8.6 1.8 1.2zm8.4-4.8h-2.4l-3.6 8.4-1.2-8.4h-2.4l2.4 13.2h2.4l2.4-7.2 2.4 7.2h2.4L22.8 4.4z" />
-    </svg>
-  );
-}
-
 export function JavaIcon({ className = "w-5 h-5" }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
