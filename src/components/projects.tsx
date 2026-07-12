@@ -6,7 +6,7 @@ import { Shield, Brain, Sparkles, Database, FileCode, ArrowUpRight } from "lucid
 import CaseStudy from "./case-study";
 import ProjectCard from "./project-card";
 
-export default function Projects() {
+function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<"secureu" | "aurabeauty" | null>(null);
 
@@ -24,20 +24,15 @@ export default function Projects() {
       tag: "Featured Case Study",
       valueProp: "A production-ready compliance scanner and AI-powered vulnerability assistant.",
       categories: ["security", "ai", "web"],
-      description: "AI-powered cybersecurity auditing platform that scans websites for SSL, compliance, and security vulnerabilities while providing intelligent remediation through an integrated AI assistant.",
-      tech: ["Python", "Flask", "Scikit-Learn", "Groq", "Bootstrap", "MySQL"],
-      metrics: [
-        "AI Threat Detection",
-        "SSL/TLS Validation",
-        "AI Assistant",
-        "Compliance Scanner"
-      ],
+      description: "AI-powered cybersecurity platform that audits websites for SSL configuration and security compliance.",
+      tech: ["Python", "Flask", "scikit-learn", "Groq API", "Bootstrap", "Vercel"],
       icon: Shield,
       featured: true,
       image: "/projects/secureu.webp",
       githubUrl: "https://github.com/Rudra4604/SecureU",
       websiteUrl: "https://secure-u.vercel.app/",
-      projectUrl: "/projects/secureu"
+      projectUrl: "/projects/secureu",
+      status: "Production Ready"
     },
     {
       id: "aurabeauty",
@@ -45,31 +40,26 @@ export default function Projects() {
       tag: "Featured Case Study",
       valueProp: "Intelligent salon marketplace and bridal planner optimizing client booking journeys.",
       categories: ["ai", "web"],
-      description: "AI-powered beauty advisor and salon booking platform optimizing client booking journeys. Leverages a proprietary hygiene-evaluation algorithm (Aura Score) and skin/hair profiling to provide personalized discovery and scheduling.",
-      tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      metrics: [
-        "AI Beauty Advisor",
-        "Personalized Profiling",
-        "Aura Score Trust System",
-        "Dynamic Booking Engine"
-      ],
+      description: "Intelligent salon discovery and booking marketplace that simplifies appointment scheduling and hygiene validation for clients.",
+      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Recharts"],
       icon: Sparkles,
       featured: true,
       image: "/projects/aurabeautyai.webp",
       githubUrl: "https://github.com/Rudra4604/AuraBeautyAI",
       websiteUrl: "https://aurabeauty.demo",
-      projectUrl: "/projects/aurabeauty-ai"
+      projectUrl: "/projects/aurabeauty-ai",
+      status: "Live Project"
     },
     {
       id: "satellite",
       title: "Satellite Image Classifier",
       tag: "AI / ML Project",
       categories: ["ai"],
-      description: "Machine learning classifier designed to analyze multi-spectral satellite image data. Segmented image datasets to categorize regions into forest canopy, agricultural plots, urban developments, and water bodies.",
-      tech: ["Python", "Neural Networks", "NumPy", "OpenCV"],
+      description: "Satellite image classifier that segments and categorizes geographic terrain coverage to assist in urban development mapping.",
+      tech: ["Python", "Streamlit", "TensorFlow", "NumPy", "Plotly", "scikit-learn"],
       icon: Brain,
       featured: false,
-      githubUrl: "https://github.com/Rudra4604/Satellite-Image-Classifier",
+      githubUrl: "https://github.com/Rudra4604/Satellite-image-classifier",
       websiteUrl: "https://github.com/Rudra4604",
       projectUrl: "/projects/satellite"
     },
@@ -78,11 +68,11 @@ export default function Projects() {
       title: "Electricity Unit Generator & Predictor",
       tag: "Python Tool",
       categories: ["ai"],
-      description: "Data processing script analyzing seasonal power usage patterns, generating synthetic datasets, and running regression checks to estimate home utility unit consumptions.",
-      tech: ["Python", "Pandas", "Scikit-Learn", "Matplotlib"],
+      description: "Utility consumption analysis tool that models power usage patterns to predict seasonal household electricity requirements.",
+      tech: ["Python", "Streamlit", "Plotly", "Pandas"],
       icon: Database,
       featured: false,
-      githubUrl: "https://github.com/Rudra4604/Electricity-Unit-Generator-Predictor",
+      githubUrl: "https://github.com/Rudra4604/electricity-unit-generator",
       websiteUrl: "https://github.com/Rudra4604",
       projectUrl: "/projects/electricity"
     },
@@ -91,11 +81,11 @@ export default function Projects() {
       title: "Solar Position & Efficiency Modeler",
       tag: "Data Analysis",
       categories: ["ai"],
-      description: "Mathematical modeling scripts calculating panel azimuth angles and analyzing solar radiance variables to compute potential efficiency returns based on geographical variables.",
-      tech: ["Python", "SciPy", "Matplotlib"],
+      description: "Solar modeling tool that computes optimal panel placement angles to maximize energy yield based on geographic location.",
+      tech: ["Python", "Streamlit", "Plotly", "NumPy", "Pandas"],
       icon: FileCode,
       featured: false,
-      githubUrl: "https://github.com/Rudra4604/Solar-Position-Efficiency-Modeler",
+      githubUrl: "https://github.com/Rudra4604/Solar",
       websiteUrl: "https://github.com/Rudra4604",
       projectUrl: "/projects/solar"
     },
@@ -105,14 +95,6 @@ export default function Projects() {
     (project) => activeCategory === "all" || project.categories.includes(activeCategory)
   );
 
-  const getCategoryLabel = (catId: string) => {
-    switch (catId) {
-      case "security": return "Cybersecurity";
-      case "ai": return "AI & ML";
-      case "web": return "Web Architecture";
-      default: return catId;
-    }
-  };
 
   return (
     <section id="projects" className="py-24 bg-soft-cream/30 border-t border-b border-muted-brown/10 relative">
@@ -154,13 +136,13 @@ export default function Projects() {
               return (
                 <ProjectCard
                   key={project.id}
+                  id={project.id}
                   title={project.title}
                   description={project.description}
-                  features={project.metrics || []}
+                  categoryBadge={project.id === "secureu" ? "Cybersecurity Scanner" : "AI Recommendation Platform"}
                   technologies={project.tech || []}
                   githubUrl={project.githubUrl || "https://github.com/Rudra4604"}
                   websiteUrl={project.websiteUrl}
-                  onViewProject={() => setSelectedCaseStudy(project.id as "secureu" | "aurabeauty")}
                   image={project.image}
                 />
               );
@@ -243,3 +225,6 @@ export default function Projects() {
     </section>
   );
 }
+
+import React, { memo } from "react";
+export default memo(Projects);

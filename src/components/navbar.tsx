@@ -4,34 +4,49 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useMagnetic } from "@/hooks/use-magnetic";
 
-export default function Navbar() {
+function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
   const talkRef = useMagnetic<HTMLButtonElement>(0.2);
 
   useEffect(() => {
+    let sectionOffsets: { id: string; top: number; height: number }[] = [];
+
+    const calculateOffsets = () => {
+      const sections = ["hero", "about", "skills", "projects", "certifications", "contact"];
+      sectionOffsets = sections.map((id) => {
+        const el = document.getElementById(id);
+        return {
+          id,
+          top: el ? el.offsetTop : 0,
+          height: el ? el.offsetHeight : 0,
+        };
+      });
+    };
+
+    // Calculate initial offsets after a short delay to ensure DOM is fully layout-ed
+    const timer = setTimeout(calculateOffsets, 200);
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Simple intersection observer behavior for active navigation item
-      const sections = ["hero", "about", "skills", "projects", "certifications", "contact"];
       const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
+      for (const section of sectionOffsets) {
+        if (scrollPosition >= section.top && scrollPosition < section.top + section.height) {
+          setActiveSection(section.id);
+          break;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", calculateOffsets);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", calculateOffsets);
+    };
   }, []);
 
   const scrollTo = (id: string) => {
@@ -100,3 +115,6 @@ export default function Navbar() {
     </header>
   );
 }
+
+import React, { memo } from "react";
+export default memo(Navbar);

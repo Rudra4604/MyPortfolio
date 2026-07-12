@@ -3,8 +3,14 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMagnetic } from "@/hooks/use-magnetic";
-import { ArrowDown, FileText } from "lucide-react";
-import ParticleNetwork from "@/components/particle-network";
+import { ArrowDown, FileText, Database } from "lucide-react";
+import WireframeGlobe from "@/components/wireframe-globe";
+import {
+  PythonIcon,
+  JavaIcon,
+  CppIcon,
+  FlutterIcon,
+} from "@/components/brand-icons";
 
 const propositions = [
   "Building AI-powered products for real-world problems.",
@@ -14,7 +20,7 @@ const propositions = [
   "Turning complex ideas into polished digital products.",
 ];
 
-export default function Hero() {
+function Hero() {
   const [currentPropIndex, setCurrentPropIndex] = useState(0);
   const viewProjectsRef = useMagnetic<HTMLButtonElement>(0.2);
   const resumeRef = useMagnetic<HTMLAnchorElement>(0.2);
@@ -34,28 +40,12 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen relative flex flex-col justify-center items-center px-6 pt-24 text-center overflow-hidden"
+      className="min-h-screen relative flex flex-col justify-center items-center px-6 pt-24 pb-16 text-center overflow-hidden"
     >
       {/* Background Visual Element */}
-      <ParticleNetwork />
-      
-      {/* Abstract floating design blobs (Premium background detail) */}
-      <div className="absolute top-[20%] left-[15%] w-72 h-72 rounded-full bg-[#6D5F54]/3 filter blur-3xl animate-pulse-slow pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[15%] w-80 h-80 rounded-full bg-[#C5A880]/3 filter blur-3xl animate-pulse-slow pointer-events-none" style={{ animationDelay: "1.5s" }} />
+      <WireframeGlobe />
 
       <div className="max-w-4xl mx-auto z-10 flex flex-col items-center">
-        {/* Subtle top indicator */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          whileHover={{ scale: 1.04 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-muted-brown/10 bg-warm-white/70 text-xs text-charcoal/70 mb-8 uppercase tracking-widest transition-colors duration-300 hover:border-subtle-gold/30 cursor-none"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-subtle-gold animate-pulse" />
-          Open for Internship Opportunities
-        </motion.div>
-
         {/* Big name */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -87,11 +77,49 @@ export default function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="max-w-2xl text-sm sm:text-base text-charcoal/75 leading-relaxed font-sans mb-10 text-balance"
+          className="max-w-2xl text-sm sm:text-base text-charcoal/75 leading-relaxed font-sans mb-8 text-balance"
         >
           B.Tech Computer Science student building clean, production-grade applications.
           <br className="hidden sm:inline" /> Focusing on the convergence of secure systems architecture, intelligent AI automation, and user-first modern web engineering.
         </motion.p>
+
+        {/* Technology Ribbon with monochrome logos */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
+          className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-3 max-w-3xl mx-auto mb-10 text-[10px] sm:text-xs font-semibold tracking-wider text-charcoal/75 border-t border-b border-muted-brown/10 py-4.5 w-full uppercase"
+        >
+          <div className="flex items-center gap-1.5">
+            <PythonIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>Python</span>
+          </div>
+          <span className="text-charcoal/20 select-none">•</span>
+          <div className="flex items-center gap-1.5">
+            <JavaIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>Java</span>
+          </div>
+          <span className="text-charcoal/20 select-none">•</span>
+          <div className="flex items-center gap-1.5">
+            <JavaIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>Advanced Java</span>
+          </div>
+          <span className="text-charcoal/20 select-none">•</span>
+          <div className="flex items-center gap-1.5">
+            <CppIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>C++</span>
+          </div>
+          <span className="text-charcoal/20 select-none">•</span>
+          <div className="flex items-center gap-1.5">
+            <Database className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>SQL</span>
+          </div>
+          <span className="text-charcoal/20 select-none">•</span>
+          <div className="flex items-center gap-1.5">
+            <FlutterIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <span>Flutter</span>
+          </div>
+        </motion.div>
 
         {/* Trust Signals Row */}
         <motion.div
@@ -100,13 +128,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-charcoal/50 mb-12"
         >
-          <span className="text-subtle-gold">✓ Open to Internships</span>
-          <span className="text-charcoal/20 select-none">•</span>
           <span>AI & Cybersecurity</span>
           <span className="text-charcoal/20 select-none">•</span>
-          <span>Based in Ahmedabad</span>
-          <span className="text-charcoal/20 select-none">•</span>
-          <span>Building Since 2023</span>
+          <span>Ahmedabad, India</span>
         </motion.div>
 
         {/* CTA Buttons */}
@@ -128,7 +152,7 @@ export default function Hero() {
           </motion.button>
           
           <motion.a
-            href="/resume.pdf"
+            href="/resume/Rudra_Prajapati_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             ref={resumeRef}
@@ -162,3 +186,6 @@ export default function Hero() {
     </section>
   );
 }
+
+import React, { memo } from "react";
+export default memo(Hero);

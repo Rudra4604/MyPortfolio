@@ -1,59 +1,65 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Brain, ShieldAlert, Code2, Cpu, Database, MonitorPlay, Settings, Sparkles } from "lucide-react";
+import {
+  Database,
+  Cloud,
+  Brain,
+  Infinity,
+  GitBranch,
+  Sparkles,
+  Check,
+} from "lucide-react";
+import {
+  PythonIcon,
+  JavaIcon,
+  CppIcon,
+  FlutterIcon,
+} from "@/components/brand-icons";
 
-export default function Skills() {
-  const skillCategories = [
-    {
-      title: "AI & Machine Learning",
-      icon: Brain,
-      skills: ["Logistic Regression", "Feature Engineering", "Dataset Preparation", "scikit-learn", "AI Chatbot Orchestration"],
-      description: "Training predictive classifiers for URL intent modeling and parsing context payloads into Groq LLaMA models.",
-      highlight: true,
-    },
-    {
-      title: "Cybersecurity",
-      icon: ShieldAlert,
-      skills: ["SSL/TLS Socket Handshakes", "Security Headers Audit", "CSP & HSTS Compliance", "Vulnerability Scanner Heuristics"],
-      description: "Conducting active audits against server compliance parameters and identifying signature scripts exploits.",
-      highlight: true,
-    },
-    {
-      title: "Programming Languages",
-      icon: Code2,
-      skills: ["TypeScript", "Python", "C++", "SQL", "JavaScript", "HTML5 & CSS3"],
-      description: "Writing expressive, robust code across object-oriented patterns and statically typed runtimes.",
-      highlight: false,
-    },
-    {
-      title: "Backend Development",
-      icon: Cpu,
-      skills: ["Next.js (App Router)", "Flask (Python)", "Node.js", "RESTful APIs", "Asynchronous Tasks"],
-      description: "Building responsive routing systems, custom session controllers, and non-blocking worker threads.",
-      highlight: false,
-    },
-    {
-      title: "Databases",
-      icon: Database,
-      skills: ["PostgreSQL", "MongoDB", "SQL Database Design", "Data Normalization"],
-      description: "Designing structured database schemas, scaling indexes, and orchestrating CRUD pipelines.",
-      highlight: false,
-    },
-    {
-      title: "Frontend Development",
-      icon: MonitorPlay,
-      skills: ["React 19", "Tailwind CSS v4", "Framer Motion", "Responsive Layouts"],
-      description: "Creating responsive landing layouts, fluid modal transitions, and lagging mouse animations.",
-      highlight: false,
-    },
-    {
-      title: "Developer Tools",
-      icon: Settings,
-      skills: ["Git & GitHub", "Vercel Deployments", "Docker", "ESLint & npm"],
-      description: "Managing project versioning, continuous deployments, and static container setups.",
-      highlight: false,
-    },
+// Custom SVG components for C and Docker logos to maintain high visual polish
+const CIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M16 8a4 4 0 1 0 0 8" />
+  </svg>
+);
+
+const DockerIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M13.983 8.871h-1.996V6.885h1.996v1.986zm-2.89 0H9.097V6.885h1.996v1.986zm0-2.89H9.097V3.996h1.996v1.985zm-2.89 2.89H6.207V6.885h1.996v1.986zm0-2.89H6.207V3.996h1.996v1.985zm-2.89 2.89H3.317V6.885h1.996v1.986zm0-2.89H3.317V3.996h1.996v1.985zm8.67 5.78h-1.996v-1.986h1.996v1.986zm-2.89 0H9.097v-1.986h1.996v1.986zm-2.89 0H6.207v-1.986h1.996v1.986zm-2.89 0H3.317v-1.986h1.996v1.986zm19.38-4.48c-.28-.53-.78-.89-1.37-.99-1.07-.18-2.02.48-2.31 1.48-.19.66-.56 1.25-1.08 1.71-.53.47-1.18.79-1.89.92V9.87h-1.996v4.18H1.383c-.76 0-1.38.62-1.38 1.38v.99c0 4.14 3.36 7.5 7.5 7.5 5.56 0 10.23-3.62 11.83-8.62.97-.24 1.78-.9 2.21-1.78.43-.88.46-1.89.06-2.8z" />
+  </svg>
+);
+
+function Skills() {
+  const codingLanguages = [
+    { name: "Python", icon: PythonIcon },
+    { name: "Java", icon: JavaIcon },
+    { name: "Advanced Java", icon: JavaIcon },
+    { name: "C", icon: CIcon },
+    { name: "C++", icon: CppIcon },
+    { name: "SQL", icon: Database },
+  ];
+
+  const coreStack = [
+    { name: "Python", icon: PythonIcon },
+    { name: "Flutter", icon: FlutterIcon },
+    { name: "SQL", icon: Database },
+    { name: "Git", icon: GitBranch },
+  ];
+
+  const csFoundations = [
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "Database Management Systems",
+    "Operating Systems",
+    "Computer Networks",
+  ];
+
+  const learning = [
+    { name: "Docker", icon: DockerIcon },
+    { name: "DevOps", icon: Infinity },
+    { name: "Cloud Computing", icon: Cloud },
+    { name: "AI Fundamentals", icon: Brain },
   ];
 
   return (
@@ -66,84 +72,166 @@ export default function Skills() {
             <Sparkles className="w-3.5 h-3.5" /> Capabilities
           </span>
           <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-charcoal">
-            Professional skillset & toolkit.
+            Technical Skills
           </h2>
           <p className="text-sm text-charcoal/60 leading-relaxed font-sans">
-            Curated specializations prioritizing intelligent systems and cybersecurity audits.
+            Technologies and computer science fundamentals I use to build reliable software.
           </p>
         </div>
 
-        {/* Layout Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => {
-            const Icon = category.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                whileHover={{ y: -6 }}
-                className={`p-8 bg-warm-white border rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
-                  category.highlight 
-                    ? "border-subtle-gold/40 md:col-span-2 lg:col-span-1 ring-1 ring-subtle-gold/15" 
-                    : "border-muted-brown/10"
-                }`}
-              >
-                {/* Highlight background gradient */}
-                {category.highlight && (
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-subtle-gold/5 to-transparent rounded-full pointer-events-none" />
-                )}
+        {/* Bento Grid layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+          
+          {/* Card 1: Programming Languages (left, 8 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-8 flex flex-col justify-between will-change-transform"
+          >
+            <div>
+              <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
+                LANGUAGES
+              </span>
+              <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1">
+                Programming Languages
+              </h3>
+            </div>
+            
+            <div className="flex flex-wrap gap-2.5 mt-6">
+              {codingLanguages.map((skill, sIdx) => {
+                const Icon = skill.icon;
+                return (
+                  <motion.div
+                    key={sIdx}
+                    whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250 cursor-none"
+                  >
+                    <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
+                    <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
 
-                <div>
-                  {/* Icon & Title */}
-                  <div className="flex items-center gap-3.5 mb-6">
-                    <div className={`p-2.5 rounded-xl border flex items-center justify-center ${
-                      category.highlight
-                        ? "bg-subtle-gold/10 border-subtle-gold/20 text-subtle-gold"
-                        : "bg-soft-cream/60 border-muted-brown/5 text-muted-brown"
-                    }`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-0.5">
-                      {category.highlight && (
-                        <span className="text-[9px] uppercase tracking-wider text-subtle-gold font-bold block">
-                          Core Specialization
-                        </span>
-                      )}
-                      <h3 className="text-base font-bold text-charcoal leading-none">
-                        {category.title}
-                      </h3>
-                    </div>
-                  </div>
+          {/* Card 2: Core Stack (right, 4 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.05 }}
+            whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
+            className="p-7 sm:p-8 bg-warm-white border border-subtle-gold/25 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-4 flex flex-col justify-between will-change-transform"
+          >
+            <div>
+              <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
+                CORE STACK
+              </span>
+              <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1">
+                Core Stack
+              </h3>
+              <p className="text-[11px] text-charcoal/45 mt-1 leading-snug">
+                Technologies I use most while building projects.
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap gap-2.5 mt-6">
+              {coreStack.map((skill, sIdx) => {
+                const Icon = skill.icon;
+                return (
+                  <motion.div
+                    key={sIdx}
+                    whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-all duration-250 cursor-none"
+                  >
+                    <Icon className="w-4 h-4 text-charcoal/65 flex-shrink-0" />
+                    <span className="text-xs font-bold text-charcoal/80">{skill.name}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
 
-                  <p className="text-sm text-charcoal/70 leading-relaxed mb-6 font-sans">
-                    {category.description}
-                  </p>
+          {/* Card 3: CS Fundamentals (left, 8 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-8 flex flex-col justify-between will-change-transform"
+          >
+            <div>
+              <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
+                FOUNDATIONS
+              </span>
+              <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1 mb-5">
+                Computer Science Fundamentals
+              </h3>
+            </div>
+            
+            <div className="space-y-2.5">
+              {csFoundations.map((item, index) => (
+                <div key={index} className="flex items-center gap-2.5 py-1 text-xs sm:text-sm text-charcoal/70 font-semibold leading-none select-none">
+                  <Check className="w-4 h-4 text-subtle-gold flex-shrink-0" />
+                  <span>{item}</span>
                 </div>
+              ))}
+            </div>
+          </motion.div>
 
-                {/* Skill tag list */}
-                <div className="flex flex-wrap gap-2 pt-5 border-t border-muted-brown/5 mt-4">
-                  {category.skills.map((skill, sIdx) => (
-                    <span
+          {/* Card 4: Currently Learning (right, 4 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-4 flex flex-col justify-between will-change-transform"
+          >
+            <div>
+              <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
+                LEARNING
+              </span>
+              <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1 mb-5">
+                Currently Learning
+              </h3>
+            </div>
+            
+            <div>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {learning.map((skill, sIdx) => {
+                  const Icon = skill.icon;
+                  return (
+                    <motion.div
                       key={sIdx}
-                      className={`px-2.5 py-1 text-xs rounded-md font-medium font-sans ${
-                        category.highlight
-                          ? "bg-subtle-gold/10 border-subtle-gold/10 text-muted-brown"
-                          : "bg-soft-cream/45 border-muted-brown/5 text-charcoal/80"
-                      } border`}
+                      whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
+                      transition={{ duration: 0.25 }}
+                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250 cursor-none"
                     >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                      <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
+                      <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+              <p className="text-[10px] sm:text-[11px] text-charcoal/45 font-medium border-t border-muted-brown/10 pt-3 leading-snug">
+                Continuously exploring modern software engineering tools.
+              </p>
+            </div>
+          </motion.div>
+
         </div>
 
       </div>
     </section>
   );
 }
+
+import React, { memo } from "react";
+export default memo(Skills);

@@ -2,28 +2,46 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Globe, Code2 } from "lucide-react";
+import {
+  NextjsIcon,
+  ReactIcon,
+  TypeScriptIcon,
+  PythonIcon,
+  FlaskIcon,
+  TailwindIcon
+} from "@/components/brand-icons";
 
 interface ProjectCardProps {
+  id?: string;
   title: string;
   description: string;
-  features: string[];
+  categoryBadge: string;
   technologies: string[];
   githubUrl?: string;
   websiteUrl?: string;
-  projectUrl?: string;
-  onViewProject?: () => void;
   image?: string;
 }
 
-export default function ProjectCard({
+// Icon resolver for technology pills
+const getTechIcon = (tech: string) => {
+  const t = tech.toLowerCase();
+  if (t.includes("next")) return <NextjsIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  if (t.includes("react")) return <ReactIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  if (t.includes("typescript")) return <TypeScriptIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  if (t.includes("python")) return <PythonIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  if (t.includes("flask")) return <FlaskIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  if (t.includes("tailwind")) return <TailwindIcon className="w-3.5 h-3.5 text-charcoal/70" />;
+  return null;
+};
+
+function ProjectCard({
   title,
   description,
-  features = [],
+  categoryBadge,
   technologies = [],
   githubUrl,
   websiteUrl,
-  onViewProject,
   image,
 }: ProjectCardProps) {
   return (
@@ -33,113 +51,110 @@ export default function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="group relative grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 bg-warm-white border border-muted-brown/15 rounded-3xl shadow-sm hover:shadow-md hover:border-muted-brown/25 transition-all duration-300 overflow-hidden"
+      whileHover={{ y: -4 }}
+      className="group relative p-6 sm:p-8 bg-warm-white border border-muted-brown/15 rounded-3xl shadow-xs hover:shadow-md hover:border-muted-brown/25 transition-all duration-300 overflow-hidden will-change-transform"
     >
-      {/* Left Column: Project Information */}
-      <div className="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-between space-y-6 sm:space-y-8">
-        <div className="space-y-4 sm:space-y-6">
-          {/* Project Title */}
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-charcoal leading-tight group-hover:text-muted-brown transition-colors">
-            {title}
-          </h3>
-
-          {/* Short Description */}
-          <p className="text-sm sm:text-base text-charcoal/70 leading-relaxed font-sans line-clamp-3">
-            {description}
-          </p>
-
-          {/* Key Features */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-muted-brown/10 w-full">
-            {features.slice(0, 4).map((feature, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 text-xs sm:text-sm text-charcoal/75 font-sans font-medium"
-              >
-                <div className="p-0.5 rounded-full bg-subtle-gold/15 text-subtle-gold flex-shrink-0">
-                  <Check className="w-3.5 h-3.5" />
-                </div>
-                <span>{feature}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-2 pt-2">
-            {technologies.map((tech, idx) => (
-              <span
-                key={idx}
-                className="px-2.5 py-1 text-xs rounded-md bg-soft-cream/45 border border-muted-brown/5 text-charcoal/80 font-sans font-medium"
-              >
-                {tech}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        {/* Left Column: Project Information (~60% width) */}
+        <div className="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-between space-y-5">
+          <div className="space-y-4">
+            {/* Category Badge & Title */}
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-subtle-gold/10 text-subtle-gold text-[10px] font-bold uppercase tracking-wider">
+                {categoryBadge}
               </span>
-            ))}
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-charcoal leading-tight group-hover:text-muted-brown transition-colors">
+                {title}
+              </h3>
+            </div>
+
+            {/* Short Description */}
+            <p className="text-xs sm:text-sm text-charcoal/70 leading-relaxed font-sans">
+              {description}
+            </p>
+
+            {/* Tech Stack with Monochrome Logos */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {technologies.map((tech, idx) => {
+                const icon = getTechIcon(tech);
+                return (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-md bg-soft-cream/45 border border-muted-brown/5 text-charcoal/80 font-sans font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-3xs"
+                  >
+                    {icon}
+                    <span>{tech}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Action Buttons (Equal Visual Importance & Elevate slightly on hover) */}
+          <div className="flex flex-wrap items-center gap-3 mt-1">
+            {websiteUrl && (
+              <a
+                href={websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs cursor-none"
+              >
+                <Globe className="w-3.5 h-3.5" /> Live Demo
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs cursor-none"
+              >
+                <Code2 className="w-3.5 h-3.5" /> GitHub Repository
+              </a>
+            )}
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 w-full">
-          {websiteUrl && (
-            <a
-              href={websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-charcoal text-warm-beige border border-charcoal hover:bg-muted-brown hover:border-muted-brown transition-all duration-300 shadow-sm cursor-none"
-            >
-              <span>🌐</span> Visit Website
-            </a>
-          )}
-          {githubUrl && (
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 shadow-xs cursor-none"
-            >
-              <span>📂</span> GitHub
-            </a>
-          )}
-          {onViewProject && (
-            <button
-              onClick={onViewProject}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-soft-cream/40 border border-muted-brown/10 text-charcoal hover:bg-soft-cream/80 transition-all duration-300 cursor-none"
-            >
-              <span>📖</span> Project Details
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Right Column: Premium Showcase with Browser Mockup */}
-      <div className="lg:col-span-5 order-1 lg:order-2 p-4 lg:p-6 rounded-2xl bg-soft-cream/35 border border-muted-brown/10 flex items-center justify-center shadow-xs group-hover:border-muted-brown/20 transition-all duration-300 w-full">
-        {image ? (
-          /* Minimal Browser Frame */
-          <div className="relative w-full aspect-[16/10] rounded-xl border border-charcoal/10 bg-warm-white shadow-lg overflow-hidden flex flex-col will-change-transform group-hover:shadow-xl transition-all duration-500">
-            {/* Browser Header Bar */}
-            <div className="h-6 bg-soft-cream/70 border-b border-charcoal/5 px-3 flex items-center gap-1.5 flex-shrink-0">
-              <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
-              <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
-              <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
-              <div className="mx-auto w-32 h-3 rounded bg-charcoal/5" />
-            </div>
-            {/* Viewport content */}
-            <div className="relative flex-1 w-full bg-soft-cream/25 p-3 sm:p-4 overflow-hidden">
-              <div className="relative w-full h-full">
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-contain object-center opacity-95 transition-all duration-700"
-                />
+        {/* Right Column: Premium Showcase (~40% width) */}
+        <div className="lg:col-span-5 order-1 lg:order-2 p-3 lg:p-4 rounded-2xl bg-soft-cream/35 border border-muted-brown/10 flex flex-col items-center justify-center shadow-xs group-hover:border-muted-brown/20 transition-all duration-300 w-full relative min-h-[220px] lg:min-h-0">
+          
+          {image ? (
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Desktop Browser Frame */}
+              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-all duration-500 group-hover:shadow-md">
+                {/* Browser Header Bar */}
+                <div className="h-6 bg-soft-cream/70 border-b border-charcoal/5 px-2 flex items-center gap-1.5 flex-shrink-0">
+                  <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                  <div className="mx-auto w-24 h-2.5 rounded bg-charcoal/5" />
+                </div>
+                {/* Viewport content */}
+                <div className="relative flex-1 w-full bg-soft-cream/25 p-2 overflow-hidden">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={image}
+                      alt={title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-contain object-center opacity-95 transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-105"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center gap-2 text-charcoal/30 py-8 aspect-[16/10] w-full bg-soft-cream/15 rounded-xl border border-dashed border-muted-brown/10">
-            <span className="text-[10px] uppercase tracking-widest font-semibold font-sans">Screenshot Placeholder</span>
-          </div>
-        )}
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-2 text-charcoal/30 py-8 aspect-[16/10] w-full bg-soft-cream/15 rounded-xl border border-dashed border-muted-brown/10">
+              <span className="text-[10px] uppercase tracking-widest font-semibold font-sans">Screenshot Placeholder</span>
+            </div>
+          )}
+
+        </div>
       </div>
     </motion.div>
   );
 }
+
+import React, { memo } from "react";
+export default memo(ProjectCard);

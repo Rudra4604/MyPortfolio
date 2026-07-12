@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { X, CheckCircle, AlertTriangle, Cpu, Terminal, Sparkles, BookOpen, ShieldAlert, Code2, Globe, Star } from "lucide-react";
+import { X, CheckCircle, AlertTriangle, Cpu, BookOpen, ShieldAlert, Globe, Star, CheckSquare, Milestone } from "lucide-react";
+
 
 interface CaseStudyProps {
   project: "secureu" | "aurabeauty" | null;
@@ -17,45 +18,10 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
         onClose();
         return;
       }
-      
-      if (e.key === "Tab") {
-        const modal = document.getElementById("case-study-panel");
-        if (!modal) return;
-        
-        const focusableElements = modal.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex="0"]'
-        );
-        if (focusableElements.length === 0) return;
-        
-        const firstElement = focusableElements[0] as HTMLElement;
-        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-        
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            lastElement.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            firstElement.focus();
-            e.preventDefault();
-          }
-        }
-      }
     };
     
     window.addEventListener("keydown", handleKeyDown);
-    
-    // Focus the first element (close button) on open
-    const modal = document.getElementById("case-study-panel");
-    if (modal) {
-      const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex="0"]');
-      if (focusable.length > 0) (focusable[0] as HTMLElement).focus();
-    }
-    
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
   if (!project) return null;
@@ -67,7 +33,7 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-end bg-charcoal/30 backdrop-blur-sm p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-end bg-charcoal/30 backdrop-blur-xs p-4 sm:p-6"
     >
       {/* Backdrop closer */}
       <div className="absolute inset-0" onClick={onClose} />
@@ -87,13 +53,13 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#6D5F54]/10 text-xs font-semibold uppercase tracking-wider text-muted-brown mb-2">
               {isSecureU ? "Cybersecurity & AI Audit" : "AI Recommendation Marketplace"}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-charcoal">
+            <h2 className="text-xl sm:text-2xl font-bold text-charcoal">
               {isSecureU ? "SecureU — Threat Scanner & Assistant" : "AuraBeauty AI — Salon Marketplace"}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full border border-muted-brown/10 hover:bg-soft-cream/60 text-charcoal/60 hover:text-charcoal transition-colors cursor-none focus:outline-none focus:ring-1 focus:ring-subtle-gold"
+            className="p-2 rounded-full border border-muted-brown/10 hover:bg-soft-cream/60 text-charcoal/60 hover:text-charcoal transition-colors cursor-none focus:outline-none"
             aria-label="Close Case Study"
           >
             <X className="w-5 h-5" />
@@ -103,302 +69,369 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-12 scrollbar-thin">
           
-          {/* Section 1: Executive Summary */}
+          {/* 1. Large Hero Widescreen Showcase */}
+          <div className="relative w-full aspect-[21/9] rounded-2xl border border-muted-brown/10 overflow-hidden bg-soft-cream/30 shadow-xs flex items-center justify-center">
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/10 to-transparent z-10" />
+            <Image
+              src={isSecureU ? "/projects/secureu.webp" : "/projects/aurabeautyai.webp"}
+              alt="Hero Preview"
+              fill
+              className="object-cover object-center scale-102"
+              priority
+            />
+          </div>
+
+          {/* 2. Problem → Solution Flow Cards */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <BookOpen className="w-5 h-5 text-subtle-gold" /> 1. Executive Summary
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <ShieldAlert className="w-4 h-4 text-subtle-gold" /> Problem → Solution Flow
             </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+              {/* Problem Card */}
+              <div className="p-5 rounded-2xl border border-red-500/15 bg-red-500/3 flex flex-col justify-between space-y-3">
+                <div className="flex items-center gap-2 text-red-800">
+                  <AlertTriangle className="w-4.5 h-4.5" />
+                  <span className="text-xs font-bold uppercase tracking-wider">The Problem</span>
+                </div>
+                <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-sans">
+                  {isSecureU 
+                    ? "Developers and managers lack lightweight, installation-free utilities to audit server compliance (SSL validation, headers analysis, script checks) and intent classifier models without complicated SaaS systems."
+                    : "Salon client booking in the Ahmedabad region lacks hygiene certification logs, and coordinating bridal packages requires manual scheduling spreadsheets due to multi-appointment date-math offsets."
+                  }
+                </p>
+              </div>
+
+              {/* Solution Card */}
+              <div className="p-5 rounded-2xl border border-subtle-gold/30 bg-subtle-gold/5 flex flex-col justify-between space-y-3">
+                <div className="flex items-center gap-2 text-subtle-gold">
+                  <CheckCircle className="w-4.5 h-4.5" />
+                  <span className="text-xs font-bold uppercase tracking-wider">The Solution</span>
+                </div>
+                <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-sans">
+                  {isSecureU
+                    ? "An automated threat dashboard that triggers compliance scripts, scores URLs using a custom Logistic Regression model, and processes remediation advice dynamically using a context-rich Groq LLaMA assistant."
+                    : "A custom marketplace structured around a hygiene trust metric (Aura Score), an AI skin/hair diagnostic chat assistant, and an automated bridal service appointment calendar."
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. System Architecture Diagram */}
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <Cpu className="w-4 h-4 text-subtle-gold" /> System Architecture Topology
+            </h3>
+            <div className="p-6 bg-soft-cream/35 border border-muted-brown/10 rounded-2xl flex justify-center items-center shadow-xs">
+              {isSecureU ? (
+                // Full High-Fidelity SVG Diagram for SecureU
+                <svg className="w-full h-auto max-h-[220px]" viewBox="0 0 700 220" fill="none">
+                  <rect x="20" y="85" width="110" height="50" rx="8" fill="#FFFFFF" stroke="#6D5F54" strokeWidth="1.5" />
+                  <text x="75" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Client Browser</text>
+
+                  <rect x="190" y="85" width="120" height="50" rx="8" fill="#FFFFFF" stroke="#6D5F54" strokeWidth="1.5" />
+                  <text x="250" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Flask Backend</text>
+
+                  <rect x="380" y="20" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="44" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">SSL Socket Auditing</text>
+
+                  <rect x="380" y="90" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="114" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">scikit-learn Classifier</text>
+
+                  <rect x="380" y="160" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="184" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Groq LLaMA 3.3 AI</text>
+
+                  <rect x="570" y="85" width="110" height="50" rx="8" fill="#2A2A2A" stroke="#2A2A2A" strokeWidth="1.5" />
+                  <text x="625" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#FFFFFF">Security Report</text>
+
+                  <path d="M 130 110 L 180 110" stroke="#6D5F54" strokeWidth="1.5" markerEnd="url(#arrow)" strokeDasharray="3 3" />
+                  <path d="M 310 110 L 350 110 L 350 40 L 370 40" stroke="#6D5F54" strokeWidth="1" />
+                  <path d="M 310 110 L 370 110" stroke="#6D5F54" strokeWidth="1" />
+                  <path d="M 310 110 L 350 110 L 350 180 L 370 180" stroke="#6D5F54" strokeWidth="1" />
+
+                  <path d="M 520 40 L 550 40 L 550 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+                  <path d="M 520 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+                  <path d="M 520 180 L 550 180 L 550 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 2 L 8 5 L 0 8 z" fill="#6D5F54" />
+                    </marker>
+                  </defs>
+                </svg>
+              ) : (
+                // Full High-Fidelity SVG Diagram for AuraBeauty
+                <svg className="w-full h-auto max-h-[220px]" viewBox="0 0 700 220" fill="none">
+                  <rect x="20" y="85" width="110" height="50" rx="8" fill="#FFFFFF" stroke="#6D5F54" strokeWidth="1.5" />
+                  <text x="75" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Client App Router</text>
+
+                  <rect x="190" y="85" width="120" height="50" rx="8" fill="#FFFFFF" stroke="#6D5F54" strokeWidth="1.5" />
+                  <text x="250" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Next.js API Handler</text>
+
+                  <rect x="380" y="20" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="44" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Aura Hygiene Ranker</text>
+
+                  <rect x="380" y="90" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="114" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">AI Diagnostic Chats</text>
+
+                  <rect x="380" y="160" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#C5A880" strokeWidth="1.2" />
+                  <text x="450" y="184" textAnchor="middle" fontSize="9" fontWeight="bold" fontFamily="sans-serif" fill="#2A2A2A">Date Math Calendar</text>
+
+                  <rect x="570" y="85" width="110" height="50" rx="8" fill="#2A2A2A" stroke="#2A2A2A" strokeWidth="1.5" />
+                  <text x="625" y="115" textAnchor="middle" fontSize="10" fontWeight="bold" fontFamily="sans-serif" fill="#FFFFFF">PostgreSQL DB</text>
+
+                  <path d="M 130 110 L 180 110" stroke="#6D5F54" strokeWidth="1.5" markerEnd="url(#arrow)" strokeDasharray="3 3" />
+                  <path d="M 310 110 L 350 110 L 350 40 L 370 40" stroke="#6D5F54" strokeWidth="1" />
+                  <path d="M 310 110 L 370 110" stroke="#6D5F54" strokeWidth="1" />
+                  <path d="M 310 110 L 350 110 L 350 180 L 370 180" stroke="#6D5F54" strokeWidth="1" />
+
+                  <path d="M 520 40 L 550 40 L 550 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+                  <path d="M 520 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+                  <path d="M 520 180 L 550 180 L 550 110 L 560 110" stroke="#C5A880" strokeWidth="1" />
+
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 2 L 8 5 L 0 8 z" fill="#6D5F54" />
+                    </marker>
+                  </defs>
+                </svg>
+              )}
+            </div>
+          </div>
+
+          {/* 4. Development Timeline Stepper */}
+          <div className="space-y-6">
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <Milestone className="w-4 h-4 text-subtle-gold" /> Development Timeline
+            </h3>
+            <div className="relative pl-6 space-y-8">
+              {/* Vertical line indicator */}
+              <div className="absolute left-[9px] top-1.5 bottom-1.5 w-[1px] bg-muted-brown/15" />
+
               {isSecureU ? (
                 <>
-                  <p>
-                    SecureU was engineered to fill a gap in lightweight security analysis. Many small-scale developers and recruiters lack access to fast, non-resource-intensive network safety auditing interfaces.
-                  </p>
-                  <p>
-                    By merging raw socket handshakes, compliance-check algorithms, and static URL classifiers into a single dashboard, SecureU enables instant threat insights. It integrates a context-aware LLM (Groq LLaMA 3.3) for immediate fix suggestions.
-                  </p>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 1: Research</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">Python Sockets Auditing Script</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Created static local compliance test scripts that parsed server SSL parameters and header returns in command terminals.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 2: Backend</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">Flask REST Server Architecture</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Migrated auditing scripts to an asynchronous Flask server using non-blocking requests to avoid network loop lag.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 3: Machine Learning</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">scikit-learn Classifier Integration</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Trained a Logistic Regression model to assess link malicious intent vectors, deploying vector scripts inside Flask thread queues.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1.5 w-3 h-3 rounded-full bg-subtle-gold border border-subtle-gold" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 4: Interface</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">Groq AI Remediation & UI Polish</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Wrote prompt controllers parsing check logs to Groq LLaMA models, displaying real-time fix lists on a sleek client dashboard.</p>
+                  </div>
                 </>
               ) : (
                 <>
-                  <p>
-                    AuraBeauty AI transforms salon discovery and bookings in the Ahmedabad region by implementing a clean, trust-focused recommendation architecture.
-                  </p>
-                  <p>
-                    The application matches users with salon providers using an AI-guided advice interface. It weights metrics like hygiene, certification, and verification logs using a custom scoring framework (Aura Score), and schedules multiple services dynamically leading up to events.
-                  </p>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 1: Research</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">Market Research & Trust Audit</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Audited existing salon platform challenges, defining quantitative hygiene metrics and scheduling calendar constraints.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 2: Interface</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">Tailwind CSS & React Booking Screen</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Designed custom booking modules, scheduling calendars, and AI chat shells with premium minimalist layouts.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1 w-3 h-3 rounded-full border border-subtle-gold bg-warm-white" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 3: Database</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">App Router API & PostgreSQL Schema</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Established Next.js API Routes connecting client date selections to PostgreSQL, normalizing reservation logs to UTC.</p>
+                  </div>
+                  <div className="relative pl-6 space-y-1">
+                    <div className="absolute left-[-22px] top-1.5 w-3 h-3 rounded-full bg-subtle-gold border border-subtle-gold" />
+                    <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-wider">Phase 4: Diagnostics</span>
+                    <h4 className="text-xs sm:text-sm font-bold text-charcoal">AI Chat Advisor Custom Prompts</h4>
+                    <p className="text-xs text-charcoal/70 leading-relaxed font-sans">Constructed skin/hair diagnostic parameters using system prompts, integrating recommendation cards into the search result flows.</p>
+                  </div>
                 </>
               )}
             </div>
           </div>
 
-          {/* Section 2: Problem Statement */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <ShieldAlert className="w-5 h-5 text-subtle-gold" /> 2. Problem Statement
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  Existing threat scanners are heavy, require installation, and output complex logs. Web developers need a way to check if their SSL configs are compliant and if their endpoints are secure, without complex tooling.
-                </p>
-              ) : (
-                <p>
-                  Discovering high-quality salon providers lacks objective metrics. Furthermore, coordinating appointments (especially event timelines like bridal treatments) requires manual phone calls and spreadsheet scheduling.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 3: Research & Planning */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Terminal className="w-5 h-5 text-subtle-gold" /> 3. Research & Planning
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  We established key technical constraints: checks must run in under 3 seconds, require zero user configurations, and classify malicious link profiles using lightweight ML models to run efficiently.
-                </p>
-              ) : (
-                <p>
-                  We observed that trust and hygiene parameters were highly subjective. Our design goals prioritized a numeric trust score (Aura Score) and an auto-scheduling treatment calendar.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 4: Solution */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <CheckCircle className="w-5 h-5 text-subtle-gold" /> 4. Solution
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  SecureU wraps SSL validators, compliance check headers, and active scripts crawlers into a unified Python backend. It couples these audits with a fast Logistic Regression model to assess link safety and Groq APIs to detail remediation.
-                </p>
-              ) : (
-                <p>
-                  AuraBeauty AI integrates recommendations and booking into a unified Next.js dashboard. The AI advisor profiles users, while the scheduling calendar updates treatment paths dynamically based on a target event date.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 5: System Architecture Diagram */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Cpu className="w-5 h-5 text-subtle-gold" /> 5. System Architecture
-            </h3>
-            <pre className="p-4 bg-charcoal text-[#F9F6F0] rounded-xl overflow-x-auto text-[11px] font-mono leading-relaxed shadow-inner">
-              {isSecureU ? (
-`  [Browser Client]
-         │
-         ▼ (HTTP Request)
-  [Flask Web Server]
-         │
-   ┌─────┴──────────────┐
-   ▼ (Audits)           ▼ (URL Classification)
-  [Scanner Engine]     [scikit-learn Classifier]
-   ├─ SSL socket check  └─ Logistic Regression model
-   ├─ Security headers
-   └─ Passive crawler
-         │
-         ▼ (Context Data & Payload)
-  [Groq LLaMA 3.3 API]
-         │
-         ▼ (Explanation Snippets)
-  [Security Report Response]`
-              ) : (
-`  [Client User View]
-         │
-         ▼ (Date selections, Profiling parameters)
-  [Next.js App Router]
-         │
-   ┌─────┴──────────────────┐
-   ▼                        ▼
-  [Recommendation Engine]  [Booking Orchestration]
-   ├─ Skin/Hair Advisor     ├─ Treatment duration checks
-   └─ Aura Score weighting  └─ Bridal date math calendar
-         │                        │
-         └──────────┬─────────────┘
-                    ▼
-              [PostgreSQL DB]`
-              )}
-            </pre>
-          </div>
-
-          {/* Section 6: Development Process */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Code2 className="w-5 h-5 text-subtle-gold" /> 6. Development Process
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  We built a simple command-line Python socket connection utility first. Next, we migrated the socket logic to an asynchronous Flask service, added the training data classifiers, and created the dashboard interface.
-                </p>
-              ) : (
-                <p>
-                  We prototyped the recommendation rules as static templates, then implemented the AI Advisor with LLM prompts. We refactored calendar state handling to dynamically update using Next.js client utilities.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 7: Challenges */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <AlertTriangle className="w-5 h-5 text-subtle-gold" /> 7. Key Challenges
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  **Socket Timout Latency**: Deep socket checks caused requests to block. We solved this by implementing async timeout hooks and limiting DNS resolution attempts.
-                </p>
-              ) : (
-                <p>
-                  **Appointment Date Math**: Recalculating timelines across timezone shifts caused scheduling overlap errors. We normalized dates to UTC inside our TypeScript interfaces.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 8: Engineering Decisions & Trade-offs */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Cpu className="w-5 h-5 text-subtle-gold" /> 8. Engineering Decisions & Trade-offs
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-4">
-              {isSecureU ? (
-                <>
-                  <p>
-                    **Why Flask over Node?**: Python&apos;s native socket-handling and scikit-learn ecosystems made it ideal for security parsing and running prediction vectors. Flask provided a lightweight framework for these tasks.
-                  </p>
-                  <p>
-                    **Why Logistic Regression?**: A Logistic Regression classifier requires minimal compute resources and memory compared to deep neural networks, making it ideal to run inside a basic Flask process thread.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    **Why Next.js App Router?**: The App Router enables fast server-side rendering for marketplace content while keeping search engine compliance high. It allows client hooks for dynamic user selections.
-                  </p>
-                  <p>
-                    **Why TypeScript?**: Date manipulation loops can easily lead to runtime errors. TypeScript interface validations helped catch these bugs during compilation.
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Section 9: Results */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <CheckCircle className="w-5 h-5 text-subtle-gold" /> 9. Results
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-2">
-              {isSecureU ? (
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Successful deployment of asynchronous vulnerability scan loop.</li>
-                  <li>Fast SSL validator execution.</li>
-                  <li>Groq AI assistant integration.</li>
-                </ul>
-              ) : (
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Integrated AI recommendation Advisor.</li>
-                  <li>Unified scheduling calendar working across timezones.</li>
-                  <li>Trust-focused scoring system parameters (Aura Score).</li>
-                </ul>
-              )}
-            </div>
-          </div>
-
-          {/* Section 10: Lessons Learned */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <BookOpen className="w-5 h-5 text-subtle-gold" /> 10. Lessons Learned
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-3">
-              {isSecureU ? (
-                <p>
-                  Combining heuristics-based compliance rules with a machine learning classification model yields a much safer scanning system than relying on either mechanism alone.
-                </p>
-              ) : (
-                <p>
-                  Creating custom scheduling algorithms taught us that date math requires robust validation rules to handle boundary states like leap years and timezone offsets.
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Section 11: Future Roadmap */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Sparkles className="w-5 h-5 text-subtle-gold" /> 11. Future Roadmap
-            </h3>
-            <div className="text-sm text-charcoal/70 leading-relaxed font-sans space-y-2">
-              {isSecureU ? (
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Implement JWT Authentication for secure report history tracking.</li>
-                  <li>Set up containerized scanning engines using Docker.</li>
-                  <li>Add automated CI/CD checks on GitHub pushes.</li>
-                </ul>
-              ) : (
-                <ul className="list-disc list-inside space-y-1">
-                  <li>Integrate direct billing APIs (Stripe) for appointment deposits.</li>
-                  <li>Implement automated WhatsApp reminders for booking details.</li>
-                  <li>Add containerized deployment pipelines to scale the recommendation engine.</li>
-                </ul>
-              )}
-            </div>
-          </div>
-
-          {/* Section 12: Media Gallery */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Globe className="w-5 h-5 text-subtle-gold" /> 12. Media Gallery
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* 5. Challenges & Lessons Learned Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Challenge Card */}
+            <div className="p-6 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-4">
+              <div className="flex items-center gap-2 text-charcoal">
+                <AlertTriangle className="w-4.5 h-4.5 text-subtle-gold" />
+                <h4 className="text-sm font-bold uppercase tracking-wider">Key Challenge</h4>
+              </div>
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-charcoal/50 uppercase tracking-widest font-sans">
-                  Desktop Interface
+                <h5 className="text-xs sm:text-sm font-bold text-charcoal">
+                  {isSecureU ? "Socket Connection Latency Blocks Scanner Thread" : "Timezone Date Math Offsets Cause Booking Overlaps"}
+                </h5>
+                <p className="text-xs text-charcoal/70 leading-relaxed font-sans">
+                  {isSecureU 
+                    ? "Deep TCP sockets inspection on slow remote servers delayed server responses, occasionally timing out the client. We solved this by using non-blocking connection flags and limiting DNS timeouts to 3 seconds."
+                    : "Converting date selectors on client viewports caused 1-day reservation shifts for users depending on geographical zones. We fixed this by normalizing all calendar states to UTC before saving to PostgreSQL."
+                  }
+                </p>
+              </div>
+            </div>
+
+            {/* Lessons Learned Card */}
+            <div className="p-6 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-4">
+              <div className="flex items-center gap-2 text-charcoal">
+                <BookOpen className="w-4.5 h-4.5 text-subtle-gold" />
+                <h4 className="text-sm font-bold uppercase tracking-wider">Lessons Learned</h4>
+              </div>
+              <div className="space-y-2">
+                <h5 className="text-xs sm:text-sm font-bold text-charcoal">
+                  {isSecureU ? "Heuristics and Classifier Models Balance Verification" : "Flexible State Validation Mitigates Booking Errors"}
+                </h5>
+                <p className="text-xs text-charcoal/70 leading-relaxed font-sans">
+                  {isSecureU 
+                    ? "Combining heuristic rules checks with predictive models provides much higher accuracy. While rules catch specific header flags, the Logistic Regression classifier successfully tags unknown malicious string formats."
+                    : "Client-side date math remains highly error-prone. Validating calendar durations and timezone normalizations inside TypeScript compile gates catches boundary issues early in build scopes."
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 6. Future Roadmap Grid Checklist */}
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <CheckSquare className="w-4 h-4 text-subtle-gold" /> Future Product Roadmap
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs">
+              {isSecureU ? (
+                <>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-green-700 font-bold">✓</span>
+                    <span className="text-charcoal/80">SSL validation socket scripts</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-green-700 font-bold">✓</span>
+                    <span className="text-charcoal/80">scikit-learn malicious link classing</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-subtle-gold font-bold">○</span>
+                    <span className="text-charcoal/80">Docker containerized scanner nodes</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-subtle-gold font-bold">○</span>
+                    <span className="text-charcoal/80">Automated GitHub Actions compliance check</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-green-700 font-bold">✓</span>
+                    <span className="text-charcoal/80">Aura Score trust metric calculation</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-green-700 font-bold">✓</span>
+                    <span className="text-charcoal/80">AI cosmetic diagnostic chat profiles</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-subtle-gold font-bold">○</span>
+                    <span className="text-charcoal/80">Stripe deposits booking API check</span>
+                  </div>
+                  <div className="p-3 bg-soft-cream/35 border border-muted-brown/5 rounded-xl flex items-center gap-2.5">
+                    <span className="text-subtle-gold font-bold">○</span>
+                    <span className="text-charcoal/80">WhatsApp auto-reminders integration</span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* 7. Image Gallery Mockups */}
+          <div className="space-y-4">
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <Globe className="w-4 h-4 text-subtle-gold" /> Media Showcase
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold text-charcoal/40 uppercase tracking-widest block font-sans">
+                  Desktop Auditor Dashboard
                 </span>
-                <div className="rounded-xl overflow-hidden border border-muted-brown/10 shadow-sm">
+                <div className="rounded-xl overflow-hidden border border-muted-brown/10 shadow-xs relative aspect-[16/10] bg-soft-cream/30">
                   <Image
-                    src={isSecureU ? "/secureu_screenshot.png" : "/aurabeauty_screenshot.png"}
+                    src={isSecureU ? "/projects/secureu.webp" : "/projects/aurabeautyai.webp"}
                     alt="Desktop View"
-                    width={800}
-                    height={450}
-                    className="w-full h-auto object-cover object-top"
+                    fill
+                    className="object-cover object-top"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <span className="text-xs font-semibold text-charcoal/50 uppercase tracking-widest font-sans">
-                  Mobile Experience
+                <span className="text-[10px] font-bold text-charcoal/40 uppercase tracking-widest block font-sans">
+                  Simulated Mobile Application UI
                 </span>
-                <div className="rounded-xl overflow-hidden border border-muted-brown/10 shadow-sm max-w-[240px] mx-auto sm:mx-0">
-                  <Image
-                    src="/mobile_homepage.png"
-                    alt="Mobile View"
-                    width={240}
-                    height={480}
-                    className="w-full h-auto object-cover object-top"
-                  />
+                <div className="rounded-xl overflow-hidden border border-muted-brown/10 shadow-xs relative aspect-[9/16] bg-soft-cream/30 max-w-[220px] mx-auto md:mx-0 flex items-center justify-center p-4">
+                  {isSecureU ? (
+                    <div className="w-full h-full bg-charcoal rounded-lg p-3 text-white font-mono text-[7px] flex flex-col justify-between">
+                      <div>
+                        <div className="border-b border-white/10 pb-1 flex justify-between">
+                          <span>SECUREU AUDIT</span>
+                          <span className="text-green-500">OK</span>
+                        </div>
+                        <div className="pt-2 text-white/70">
+                          <p>&gt; node scanner.js --host=target.com</p>
+                          <p className="text-yellow-500">SSL check: Grade A</p>
+                          <p className="text-green-500">Headers: 100% compliant</p>
+                          <p>&gt; load scikit-learn classifier...</p>
+                          <p className="text-blue-400">Class: Benign (0.012% malicious)</p>
+                        </div>
+                      </div>
+                      <div className="text-[6px] text-white/40">Build: Verified Active</div>
+                    </div>
+                  ) : (
+                    <div className="w-full h-full bg-warm-white rounded-lg p-3 text-charcoal font-sans text-[7px] flex flex-col justify-between border border-charcoal/10">
+                      <div>
+                        <div className="border-b border-charcoal/10 pb-1 flex justify-between font-bold text-charcoal/40">
+                          <span>AURA BOOKING</span>
+                          <span className="text-subtle-gold">★ 4.9</span>
+                        </div>
+                        <div className="pt-2 space-y-1.5">
+                          <div className="p-1 rounded bg-soft-cream/45 border border-muted-brown/5">
+                            <h6 className="font-bold">Aura Selection: Bella Salon</h6>
+                            <p className="text-charcoal/60">Bridal treatment package (4 sessions)</p>
+                          </div>
+                          <div className="p-1 rounded bg-soft-cream/45 border border-muted-brown/5">
+                            <h6 className="font-bold">Schedule Timeline:</h6>
+                            <p className="text-charcoal/60">Starts: Oct 12 • Ends: Nov 02</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="py-1 text-center bg-charcoal text-white rounded font-bold uppercase tracking-wider text-[6px]">
+                        Save Selection
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Section 13: GitHub Repository Metadata */}
+          {/* 8. Repository Parameters Table */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Star className="w-5 h-5 text-subtle-gold" /> 13. Repository Parameters
+            <h3 className="text-base font-bold text-charcoal uppercase tracking-wider flex items-center gap-2 border-b border-muted-brown/5 pb-2">
+              <Star className="w-4 h-4 text-subtle-gold" /> Repository Technical Parameters
             </h3>
-            <div className="p-5 rounded-xl border border-muted-brown/10 bg-soft-cream/20 font-sans grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div className="p-5 rounded-2xl border border-muted-brown/10 bg-soft-cream/20 font-sans grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div className="space-y-1">
-                <span className="font-semibold uppercase tracking-wider text-charcoal/40 block">Repository</span>
+                <span className="font-bold uppercase tracking-wider text-charcoal/40 block text-[9px]">Repository</span>
                 <a
                   href={isSecureU ? "https://github.com/Rudra4604/SecureU" : "https://github.com/Rudra4604/AuraBeautyAI"}
                   target="_blank"
@@ -409,65 +442,17 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
                 </a>
               </div>
               <div className="space-y-1">
-                <span className="font-semibold uppercase tracking-wider text-charcoal/40 block">Main Tech</span>
+                <span className="font-bold uppercase tracking-wider text-charcoal/40 block text-[9px]">Backend Tech</span>
                 <p className="font-bold text-charcoal">{isSecureU ? "Python & Flask" : "Next.js & TS"}</p>
               </div>
               <div className="space-y-1">
-                <span className="font-semibold uppercase tracking-wider text-charcoal/40 block">Status</span>
+                <span className="font-bold uppercase tracking-wider text-charcoal/40 block text-[9px]">Release State</span>
                 <p className="font-bold text-green-700">✓ Production Ready</p>
               </div>
               <div className="space-y-1">
-                <span className="font-semibold uppercase tracking-wider text-charcoal/40 block">Last Updated</span>
+                <span className="font-bold uppercase tracking-wider text-charcoal/40 block text-[9px]">Audited Date</span>
                 <p className="font-bold text-charcoal">June 2026</p>
               </div>
-            </div>
-          </div>
-
-          {/* Section 14: Technical Highlights */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-charcoal flex items-center gap-2 border-b border-muted-brown/5 pb-2">
-              <Terminal className="w-5 h-5 text-subtle-gold" /> 14. Technical Highlights
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans">
-              {isSecureU ? (
-                <>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Groq LLaMA Integration</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Logistic Regression Classifier</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>SSL Socket Analysis</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Compliance Audits Crawler</strong>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>AI Recommendation Profiler</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Structured Bridal Calendar API</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Aura Score Logic weighting</strong>
-                  </div>
-                  <div className="flex items-center gap-2 text-charcoal/80">
-                    <span className="text-subtle-gold">⚡</span>
-                    <strong>Client-side Calendar state</strong>
-                  </div>
-                </>
-              )}
             </div>
           </div>
 
@@ -480,20 +465,24 @@ export default function CaseStudy({ project, onClose }: CaseStudyProps) {
               href={isSecureU ? "https://github.com/Rudra4604/SecureU" : "https://github.com/Rudra4604/AuraBeautyAI"}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors cursor-none focus:outline-none focus:ring-1 focus:ring-subtle-gold"
+              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-beige bg-charcoal hover:bg-muted-brown rounded-full transition-colors cursor-none focus:outline-none"
             >
               View Code
             </a>
-            <button
-              onClick={() => alert("Simulation mode: live demo link is simulated.")}
-              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white border border-muted-brown/10 hover:bg-soft-cream rounded-full transition-colors cursor-none focus:outline-none focus:ring-1 focus:ring-subtle-gold"
-            >
-              Live Demo
-            </button>
+            {isSecureU && (
+              <a
+                href="https://secure-u.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-charcoal bg-warm-white border border-muted-brown/10 hover:bg-soft-cream rounded-full transition-colors cursor-none focus:outline-none"
+              >
+                Live Demo
+              </a>
+            )}
           </div>
           <button
             onClick={onClose}
-            className="text-xs font-semibold uppercase tracking-widest text-charcoal/60 hover:text-charcoal cursor-none focus:outline-none focus:ring-1 focus:ring-subtle-gold"
+            className="text-xs font-semibold uppercase tracking-widest text-charcoal/60 hover:text-charcoal cursor-none focus:outline-none"
           >
             Close Case Study
           </button>

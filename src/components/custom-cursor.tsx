@@ -19,16 +19,21 @@ export default function CustomCursor({
 }: CustomCursorProps) {
   const [mounted, setMounted] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isTextElement, setIsTextElement] = useState(false);
 
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const dotInnerRef = useRef<HTMLDivElement>(null);
+  const ringInnerRef = useRef<HTMLDivElement>(null);
+
   const mouseCoords = useRef({ x: -100, y: -100 });
   const ringCoords = useRef({ x: -100, y: -100 });
   const rafId = useRef<number | null>(null);
+
+  // States managed with refs to bypass React re-renders completely during cursor movement
+  const isClickedRef = useRef(false);
+  const isHoveredRef = useRef(false);
+  const isVisibleRef = useRef(false);
+  const isTextElementRef = useRef(false);
 
   useEffect(() => {
     // Check if custom cursor should be enabled
@@ -43,8 +48,10 @@ export default function CustomCursor({
     };
 
     const supported = checkDeviceSupport();
-    setIsEnabled(supported);
-    setMounted(true);
+    setTimeout(() => {
+      setIsEnabled(supported);
+      setMounted(true);
+    }, 0);
 
     if (!supported) return;
 
@@ -54,17 +61,17 @@ export default function CustomCursor({
     const onMouseMove = (e: MouseEvent) => {
       mouseCoords.current.x = e.clientX;
       mouseCoords.current.y = e.clientY;
-      if (!isVisible) {
-        setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
       }
     };
 
     const onMouseDown = () => {
-      setIsClicked(true);
+      isClickedRef.current = true;
     };
 
     const onMouseUp = () => {
-      setIsClicked(false);
+      isClickedRef.current = false;
     };
 
     const checkInteractive = (element: HTMLElement | null): { interactive: boolean; textInput: boolean } => {
@@ -73,7 +80,6 @@ export default function CustomCursor({
       let current: HTMLElement | null = element;
       let depth = 0;
 
-      // Increase depth to 10 to ensure nested elements inside cards/contact grids traverse to interactive parents
       while (current && depth < 10) {
         const tagName = current.tagName.toLowerCase();
 
@@ -99,7 +105,7 @@ export default function CustomCursor({
           current.classList.contains("cursor-pointer") ||
           current.classList.contains("clickable") ||
           current.classList.contains("interactive") ||
-          current.classList.contains("group") || // Group used for project cards
+          current.classList.contains("group") ||
           current.hasAttribute("onclick")
         ) {
           return { interactive: true, textInput: false };
@@ -117,16 +123,16 @@ export default function CustomCursor({
       if (!target) return;
 
       const { interactive, textInput } = checkInteractive(target);
-      setIsHovered(interactive);
-      setIsTextElement(textInput);
+      isHoveredRef.current = interactive;
+      isTextElementRef.current = textInput;
     };
 
     const onMouseLeaveWindow = () => {
-      setIsVisible(false);
+      isVisibleRef.current = false;
     };
 
     const onMouseEnterWindow = () => {
-      setIsVisible(true);
+      isVisibleRef.current = true;
     };
 
     const onResize = () => {
@@ -153,9 +159,11 @@ export default function CustomCursor({
       // 1. Center dot: follow mouse instantly (synced to RAF)
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseCoords.current.x}px, ${mouseCoords.current.y}px, 0)`;
+        const showCursor = isVisibleRef.current && !isTextElementRef.current;
+        dotRef.current.style.opacity = showCursor ? "1" : "0";
       }
 
-      // Initialize outer ring position instantly to prevent slide-in from (-100, -100) on page load
+      // Initialize outer ring position instantly
       if (ringCoords.current.x === -100) {
         ringCoords.current.x = mouseCoords.current.x;
         ringCoords.current.y = mouseCoords.current.y;
@@ -167,6 +175,17 @@ export default function CustomCursor({
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringCoords.current.x}px, ${ringCoords.current.y}px, 0)`;
+        const showCursor = isVisibleRef.current && !isTextElementRef.current;
+        ringRef.current.style.opacity = showCursor ? "1" : "0";
+      }
+
+      // 3. Update active scale / opacity states directly in DOM to avoid React re-renders
+      if (dotInnerRef.current) {
+        dotInnerRef.current.style.transform = `scale(${isClickedRef.current ? 1.1 : 1})`;
+      }
+      if (ringInnerRef.current) {
+        ringInnerRef.current.style.transform = `scale(${isClickedRef.current ? 0.95 : isHoveredRef.current ? 1.25 : 1})`;
+        ringInnerRef.current.style.opacity = String(isClickedRef.current ? 0.75 : isHoveredRef.current ? 0.6 : ringOpacity);
       }
 
       rafId.current = requestAnimationFrame(updateCursor);
@@ -187,13 +206,10 @@ export default function CustomCursor({
         cancelAnimationFrame(rafId.current);
       }
     };
-  }, [ease]);
+  }, [ease, ringOpacity]);
 
   // Clean SSR render check
   if (!mounted || !isEnabled) return null;
-
-  // Decide visibility: hide if not visible or if hovering over standard text/input fields
-  const showCursor = isVisible && !isTextElement;
 
   return (
     <>
@@ -207,13 +223,14 @@ export default function CustomCursor({
           pointerEvents: "none",
           zIndex: 99999,
           willChange: "transform",
-          opacity: showCursor ? 1 : 0,
+          opacity: 0,
           transition: "opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1)",
           transform: "translate3d(-100px, -100px, 0)",
         }}
       >
         {/* Center Dot Visual */}
         <div
+          ref={dotInnerRef}
           style={{
             position: "absolute",
             top: -dotSize / 2,
@@ -222,7 +239,7 @@ export default function CustomCursor({
             height: dotSize,
             borderRadius: "50%",
             backgroundColor: color,
-            transform: `scale(${isClicked ? 1.1 : 1})`,
+            transform: "scale(1)",
             transition: "transform 120ms cubic-bezier(0.25, 1, 0.5, 1)",
           }}
         />
@@ -238,13 +255,14 @@ export default function CustomCursor({
           pointerEvents: "none",
           zIndex: 99999,
           willChange: "transform",
-          opacity: showCursor ? 1 : 0,
+          opacity: 0,
           transition: "opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1)",
           transform: "translate3d(-100px, -100px, 0)",
         }}
       >
         {/* Outer Ring Visual */}
         <div
+          ref={ringInnerRef}
           style={{
             position: "absolute",
             top: -ringSize / 2,
@@ -254,8 +272,8 @@ export default function CustomCursor({
             borderRadius: "50%",
             border: "1.5px solid",
             borderColor: color,
-            opacity: isClicked ? 0.75 : isHovered ? 0.6 : ringOpacity,
-            transform: `scale(${isClicked ? 0.95 : isHovered ? 1.25 : 1})`,
+            opacity: ringOpacity,
+            transform: "scale(1)",
             boxShadow: "none",
             transition:
               "transform 180ms cubic-bezier(0.25, 1, 0.5, 1), opacity 180ms cubic-bezier(0.25, 1, 0.5, 1)",

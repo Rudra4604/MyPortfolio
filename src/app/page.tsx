@@ -1,12 +1,14 @@
+import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
-import About from "@/components/about";
-import Skills from "@/components/skills";
-import Projects from "@/components/projects";
-import Certifications from "@/components/certifications";
-import GitHubSection from "@/components/github";
-import Contact from "@/components/contact";
-import Footer from "@/components/footer";
+
+// Dynamically load below-the-fold sections to optimize initial bundle size and speed up hydration
+const About = dynamic(() => import("@/components/about"));
+const Skills = dynamic(() => import("@/components/skills"));
+const Projects = dynamic(() => import("@/components/projects"));
+const Certifications = dynamic(() => import("@/components/certifications"));
+const Contact = dynamic(() => import("@/components/contact"));
+const Footer = dynamic(() => import("@/components/footer"));
 
 export default function Home() {
   return (
@@ -18,7 +20,6 @@ export default function Home() {
         <Skills />
         <Projects />
         <Certifications />
-        <GitHubSection />
         <Contact />
       </main>
       <Footer />
