@@ -1,9 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import CertificateModal from "@/components/certificate-modal";
+
+interface Certificate {
+  title: string;
+  issuer: string;
+  year: string;
+  pdfUrl: string;
+  imageUrl?: string;
+  date?: string;
+}
 
 function Certifications() {
-  const programmingCertifications = [
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+
+  const programmingCertifications: Certificate[] = [
     {
       title: "C Language",
       issuer: "Gujarat Infotech Limited",
@@ -22,10 +35,28 @@ function Certifications() {
       year: "2023",
       pdfUrl: "/Python_Certificate.pdf",
     },
+    {
+      title: "How to create a Jira SCRUM project",
+      issuer: "Coursera",
+      year: "2026",
+      pdfUrl: "/certificates/jira-scrum-project-certificate.pdf",
+      date: "July 16, 2026",
+    },
   ];
 
+  const handleCardClick = (cert: Certificate) => {
+    setSelectedCert(cert);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent, cert: Certificate) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelectedCert(cert);
+    }
+  };
+
   return (
-    <section id="certifications" className="py-24 bg-warm-beige">
+    <section id="certifications" className="py-24 bg-warm-beige relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <div className="max-w-xl mb-16 space-y-4">
@@ -51,7 +82,12 @@ function Certifications() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="p-6 bg-warm-white border border-muted-brown/10 rounded-xl shadow-xs hover:shadow-sm hover:border-subtle-gold/20 transition-all duration-300 flex flex-col justify-between group relative"
+                onClick={() => handleCardClick(cert)}
+                onKeyDown={(e) => handleKeyDown(e, cert)}
+                tabIndex={0}
+                role="button"
+                aria-label={`View certificate for ${cert.title}`}
+                className="p-6 bg-warm-white border border-muted-brown/10 rounded-xl shadow-xs hover:shadow-sm hover:border-subtle-gold/20 transition-all duration-300 flex flex-col justify-between group relative cursor-pointer focus-visible:outline-2 focus-visible:outline-subtle-gold"
               >
                 <div>
                   <h4 className="text-base font-bold text-charcoal mb-4 group-hover:text-muted-brown transition-colors">
@@ -80,23 +116,25 @@ function Certifications() {
                 </div>
 
                 <div className="pt-4 border-t border-muted-brown/5 flex items-center justify-between">
-                  <a
-                    href={cert.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-brown hover:text-charcoal group-hover:translate-x-0.5 transition-transform"
-                  >
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-muted-brown group-hover:translate-x-0.5 transition-transform">
                     View Certificate →
-                  </a>
+                  </span>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Premium Certificate Modal */}
+      <CertificateModal
+        certificate={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
     </section>
   );
 }
 
 import React, { memo } from "react";
 export default memo(Certifications);
+
