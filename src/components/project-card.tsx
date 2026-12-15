@@ -231,20 +231,31 @@ function ProjectCard({
                     </>
                   ) : (
                     /* Order-Support CLI View */
-                    <div className="flex-1 min-h-0 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2 sm:p-2.5 font-mono text-[8.5px] sm:text-[9.5px] leading-snug text-charcoal/80 flex flex-col justify-between shadow-2xs overflow-hidden">
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-charcoal/75">
-                        <div className="truncate">1. View Orders</div>
-                        <div className="truncate">2. View Support Tickets</div>
-                        <div className="truncate">3. Create / Update Ticket</div>
-                        <div className="truncate">4. Exit</div>
+                    <div className="flex-1 min-h-0 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2 sm:p-2.5 font-mono text-[7.5px] sm:text-[8.5px] leading-tight text-charcoal/80 flex flex-col justify-between shadow-2xs overflow-hidden">
+                      <div className="space-y-0.5">
+                        <div className="text-subtle-gold font-bold">
+                          === Daily Brew Order Support CLI ===
+                        </div>
+                        <div className="text-charcoal/75">
+                          1. Search orders (order_id / customer_phone / awb)
+                        </div>
+                        <div className="text-charcoal/75">
+                          2. View open tickets &amp; send reply
+                        </div>
+                        <div className="text-charcoal/75">
+                          3. View flag reports
+                        </div>
+                        <div className="text-charcoal/75">
+                          4. Exit
+                        </div>
                       </div>
-                      <div className="border-t border-muted-brown/10 pt-1.5 space-y-0.5">
-                        <div className="truncate">
+                      <div className="border-t border-muted-brown/10 pt-1 space-y-0.5">
+                        <div>
                           <span className="text-subtle-gold font-bold">&gt;</span>{" "}
-                          <span>Select an option (1-4): 1</span>
+                          <span>Choose [1-4]: 1</span>
                         </div>
                         <div className="text-charcoal font-semibold truncate">
-                          ✓ #ORD-1042 · Oat Milk Cortado · Status: Preparing
+                          ✓ order_id=DB-1042 · awb=AWB88412 · Dispatched
                         </div>
                       </div>
                     </div>
