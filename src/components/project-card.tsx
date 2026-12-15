@@ -36,6 +36,7 @@ const getTechIcon = (tech: string) => {
 };
 
 function ProjectCard({
+  id,
   title,
   description,
   categoryBadge,
@@ -55,7 +56,7 @@ function ProjectCard({
       className="group relative p-6 sm:p-8 bg-warm-white border border-muted-brown/15 rounded-3xl shadow-xs hover:shadow-md hover:border-muted-brown/25 transition-all duration-300 overflow-hidden will-change-transform"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
+
         {/* Left Column: Project Information (~60% width) */}
         <div className="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-between space-y-5">
           <div className="space-y-4">
@@ -118,7 +119,7 @@ function ProjectCard({
 
         {/* Right Column: Premium Showcase (~40% width) */}
         <div className="lg:col-span-5 order-1 lg:order-2 p-3 lg:p-4 rounded-2xl bg-soft-cream/35 border border-muted-brown/10 flex flex-col items-center justify-center shadow-xs group-hover:border-muted-brown/20 transition-all duration-300 w-full relative min-h-[220px] lg:min-h-0">
-          
+
           {image ? (
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Desktop Browser Frame */}
@@ -140,6 +141,61 @@ function ProjectCard({
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-contain object-center opacity-95 transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-105"
                     />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : id === "daily-brew" ? (
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Terminal / Architecture Preview Frame */}
+              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-all duration-500 group-hover:shadow-md">
+                {/* Terminal Header Bar */}
+                <div className="h-6 bg-soft-cream/70 border-b border-charcoal/5 px-2.5 flex items-center justify-between flex-shrink-0">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
+                  </div>
+                  <span className="text-[9px] font-mono text-charcoal/50 tracking-wider">
+                    daily-brew-cli — python3
+                  </span>
+                  <div className="w-6" />
+                </div>
+
+                {/* Viewport content */}
+                <div className="relative flex-1 w-full bg-soft-cream/25 p-3 flex flex-col justify-between gap-2 overflow-hidden">
+                  {/* Pipeline Architecture Strip */}
+                  <div className="flex flex-wrap items-center justify-center gap-1 text-[9px] font-sans font-semibold text-charcoal/80">
+                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                      Query
+                    </span>
+                    <span className="text-subtle-gold font-bold">→</span>
+                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                      IDF Retrieval
+                    </span>
+                    <span className="text-subtle-gold font-bold">→</span>
+                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                      Response Cache
+                    </span>
+                    <span className="text-subtle-gold font-bold">→</span>
+                    <span className="px-1.5 py-0.5 rounded bg-subtle-gold/10 border border-subtle-gold/25 text-charcoal">
+                      Gemini API
+                    </span>
+                  </div>
+
+                  {/* Sample CLI Prompt / Response */}
+                  <div className="flex-1 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2.5 font-mono text-[9.5px] leading-relaxed text-charcoal/80 flex flex-col justify-center gap-1 shadow-2xs">
+                    <div className="text-charcoal/45">$ python main.py --interactive</div>
+                    <div>
+                      <span className="text-subtle-gold font-bold">&gt;</span>{" "}
+                      <span>&quot;Oat milk latte under $5?&quot;</span>
+                    </div>
+                    <div className="text-[8.5px] text-charcoal/50">
+                      [cache:normalized · idf_top_k=3 · gemini-api]
+                    </div>
+                    <div className="text-charcoal font-semibold">
+                      ✓ Oat Milk Cortado ($4.50) — Ready to order
+                    </div>
                   </div>
                 </div>
               </div>
