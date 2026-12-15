@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Globe, Code2 } from "lucide-react";
@@ -45,6 +46,8 @@ function ProjectCard({
   websiteUrl,
   image,
 }: ProjectCardProps) {
+  const [dailyBrewTab, setDailyBrewTab] = useState<"rag" | "cli">("rag");
+
   return (
     <motion.div
       layout
@@ -156,47 +159,96 @@ function ProjectCard({
                     <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
                     <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
                   </div>
-                  <span className="text-[9px] font-mono text-charcoal/50 tracking-wider">
-                    daily-brew-cli — python3
+                  <span className="text-[9px] font-mono text-charcoal/50 tracking-wider truncate">
+                    {dailyBrewTab === "rag" ? "daily-brew-cli — python3" : "order-support-cli — python3"}
                   </span>
-                  <div className="w-6" />
+                  <div className="w-6 flex-shrink-0" />
                 </div>
 
                 {/* Viewport content */}
-                <div className="relative flex-1 w-full bg-soft-cream/25 p-3 flex flex-col justify-between gap-2 overflow-hidden">
-                  {/* Pipeline Architecture Strip */}
-                  <div className="flex flex-wrap items-center justify-center gap-1 text-[9px] font-sans font-semibold text-charcoal/80">
-                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
-                      Query
-                    </span>
-                    <span className="text-subtle-gold font-bold">→</span>
-                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
-                      IDF Retrieval
-                    </span>
-                    <span className="text-subtle-gold font-bold">→</span>
-                    <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
-                      Response Cache
-                    </span>
-                    <span className="text-subtle-gold font-bold">→</span>
-                    <span className="px-1.5 py-0.5 rounded bg-subtle-gold/10 border border-subtle-gold/25 text-charcoal">
-                      Gemini API
-                    </span>
+                <div className="relative flex-1 min-h-0 w-full bg-soft-cream/25 p-2.5 sm:p-3 flex flex-col justify-between gap-1.5 sm:gap-2 overflow-hidden">
+                  {/* Two-Tab Toggle */}
+                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-soft-cream/70 border border-muted-brown/10 self-center flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setDailyBrewTab("rag")}
+                      className={`px-2 py-0.5 rounded-md text-[8.5px] sm:text-[9px] font-sans font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                        dailyBrewTab === "rag"
+                          ? "bg-warm-white text-charcoal border border-muted-brown/15 shadow-2xs"
+                          : "text-charcoal/55 hover:text-charcoal border border-transparent"
+                      }`}
+                    >
+                      1. Brew Buddy RAG
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDailyBrewTab("cli")}
+                      className={`px-2 py-0.5 rounded-md text-[8.5px] sm:text-[9px] font-sans font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                        dailyBrewTab === "cli"
+                          ? "bg-warm-white text-charcoal border border-muted-brown/15 shadow-2xs"
+                          : "text-charcoal/55 hover:text-charcoal border border-transparent"
+                      }`}
+                    >
+                      2. Order-Support CLI
+                    </button>
                   </div>
 
-                  {/* Sample CLI Prompt / Response */}
-                  <div className="flex-1 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2.5 font-mono text-[9.5px] leading-relaxed text-charcoal/80 flex flex-col justify-center gap-1 shadow-2xs">
-                    <div className="text-charcoal/45">$ python main.py --interactive</div>
-                    <div>
-                      <span className="text-subtle-gold font-bold">&gt;</span>{" "}
-                      <span>&quot;Oat milk latte under $5?&quot;</span>
+                  {dailyBrewTab === "rag" ? (
+                    <>
+                      {/* Pipeline Architecture Strip */}
+                      <div className="flex flex-wrap items-center justify-center gap-1 text-[8px] sm:text-[9px] font-sans font-semibold text-charcoal/80 flex-shrink-0">
+                        <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                          Query
+                        </span>
+                        <span className="text-subtle-gold font-bold">→</span>
+                        <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                          IDF Retrieval
+                        </span>
+                        <span className="text-subtle-gold font-bold">→</span>
+                        <span className="px-1.5 py-0.5 rounded bg-warm-white border border-muted-brown/15">
+                          Response Cache
+                        </span>
+                        <span className="text-subtle-gold font-bold">→</span>
+                        <span className="px-1.5 py-0.5 rounded bg-subtle-gold/10 border border-subtle-gold/25 text-charcoal">
+                          Gemini API
+                        </span>
+                      </div>
+
+                      {/* Sample CLI Prompt / Response */}
+                      <div className="flex-1 min-h-0 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2 sm:p-2.5 font-mono text-[8.5px] sm:text-[9.5px] leading-snug text-charcoal/80 flex flex-col justify-center gap-0.5 sm:gap-1 shadow-2xs overflow-hidden">
+                        <div className="text-charcoal/45 truncate">$ python main.py --interactive</div>
+                        <div className="truncate">
+                          <span className="text-subtle-gold font-bold">&gt;</span>{" "}
+                          <span>&quot;Oat milk latte under $5?&quot;</span>
+                        </div>
+                        <div className="text-[8px] text-charcoal/50 truncate">
+                          [cache:normalized · idf_top_k=3 · gemini-api]
+                        </div>
+                        <div className="text-charcoal font-semibold truncate">
+                          ✓ Oat Milk Cortado ($4.50) — Ready to order
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    /* Order-Support CLI View */
+                    <div className="flex-1 min-h-0 rounded-lg bg-warm-white/90 border border-muted-brown/10 p-2 sm:p-2.5 font-mono text-[8.5px] sm:text-[9.5px] leading-snug text-charcoal/80 flex flex-col justify-between shadow-2xs overflow-hidden">
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-charcoal/75">
+                        <div className="truncate">1. View Orders</div>
+                        <div className="truncate">2. View Support Tickets</div>
+                        <div className="truncate">3. Create / Update Ticket</div>
+                        <div className="truncate">4. Exit</div>
+                      </div>
+                      <div className="border-t border-muted-brown/10 pt-1.5 space-y-0.5">
+                        <div className="truncate">
+                          <span className="text-subtle-gold font-bold">&gt;</span>{" "}
+                          <span>Select an option (1-4): 1</span>
+                        </div>
+                        <div className="text-charcoal font-semibold truncate">
+                          ✓ #ORD-1042 · Oat Milk Cortado · Status: Preparing
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-[8.5px] text-charcoal/50">
-                      [cache:normalized · idf_top_k=3 · gemini-api]
-                    </div>
-                    <div className="text-charcoal font-semibold">
-                      ✓ Oat Milk Cortado ($4.50) — Ready to order
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
