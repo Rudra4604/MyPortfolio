@@ -19,19 +19,16 @@ function Projects() {
 
   const projects = [
     {
-      id: "secureu",
-      title: "SecureU — Cybersecurity Scanner & AI Threat Assistant",
+      id: "daily-brew",
+      title: "Daily Brew",
       tag: "Featured Case Study",
-      valueProp: "A production-ready compliance scanner and AI-powered vulnerability assistant.",
-      categories: ["security", "ai", "web"],
-      description: "AI-powered cybersecurity platform that audits websites for SSL configuration and security compliance.",
-      tech: ["Python", "Flask", "scikit-learn", "Groq API", "Bootstrap", "Vercel"],
-      icon: Shield,
+      valueProp: "An AI-powered coffee shop assistant and interactive order-support CLI.",
+      categories: ["ai"],
+      description: "An AI-powered coffee shop assistant and interactive order-support CLI featuring an IDF-weighted knowledge-base retrieval pipeline, normalized response caching, and Gemini API integration.",
+      tech: ["Python", "Gemini API", "Information Retrieval (TF-IDF/IDF)", "CLI", "CSV Data Processing"],
+      icon: Brain,
       featured: true,
-      image: "/projects/secureu.webp",
-      githubUrl: "https://github.com/Rudra4604/SecureU",
-      websiteUrl: "https://secure-u.vercel.app/",
-      projectUrl: "/projects/secureu",
+      githubUrl: "https://github.com/Rudra4604/daily-brew-ai-engineering",
       status: "Production Ready"
     },
     {
@@ -139,7 +136,7 @@ function Projects() {
                   id={project.id}
                   title={project.title}
                   description={project.description}
-                  categoryBadge={project.id === "secureu" ? "Cybersecurity Scanner" : "AI Recommendation Platform"}
+                  categoryBadge={project.id === "daily-brew" ? "AI Engineering & CLI" : "AI Recommendation Platform"}
                   technologies={project.tech || []}
                   githubUrl={project.githubUrl || "https://github.com/Rudra4604"}
                   websiteUrl={project.websiteUrl}
