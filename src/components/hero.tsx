@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { ArrowDown, FileText, Database } from "lucide-react";
@@ -22,14 +22,54 @@ const propositions = [
 
 function Hero() {
   const [currentPropIndex, setCurrentPropIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const viewProjectsRef = useMagnetic<HTMLButtonElement>(0.2);
   const resumeRef = useMagnetic<HTMLAnchorElement>(0.2);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentPropIndex((prev) => (prev + 1) % propositions.length);
-    }, 3500);
-    return () => clearInterval(timer);
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let timer: ReturnType<typeof setInterval> | null = null;
+    let isVisible = true;
+
+    const startTimer = () => {
+      if (timer !== null || !isVisible || document.hidden) return;
+      timer = setInterval(() => {
+        setCurrentPropIndex((prev) => (prev + 1) % propositions.length);
+      }, 3500);
+    };
+
+    const stopTimer = () => {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startTimer();
+        else stopTimer();
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(section);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    startTimer();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      stopTimer();
+    };
   }, []);
 
   const scrollTo = (id: string) => {
@@ -39,6 +79,7 @@ function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="min-h-screen relative flex flex-col justify-center items-center px-6 pt-24 pb-16 text-center overflow-hidden"
     >

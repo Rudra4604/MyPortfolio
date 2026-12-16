@@ -89,7 +89,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
             whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
-            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-8 flex flex-col justify-between will-change-transform"
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-8 flex flex-col justify-between"
           >
             <div>
               <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
@@ -108,7 +108,7 @@ function Skills() {
                     key={sIdx}
                     whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                     transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250"
+                    className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-transform duration-250"
                   >
                     <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
                     <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
@@ -125,7 +125,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.05 }}
             whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
-            className="p-7 sm:p-8 bg-warm-white border border-subtle-gold/25 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-4 flex flex-col justify-between will-change-transform"
+            className="p-7 sm:p-8 bg-warm-white border border-subtle-gold/25 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-4 flex flex-col justify-between"
           >
             <div>
               <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
@@ -147,7 +147,7 @@ function Skills() {
                     key={sIdx}
                     whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                     transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-all duration-250"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-transform duration-250"
                   >
                     <Icon className="w-4 h-4 text-charcoal/65 flex-shrink-0" />
                     <span className="text-xs font-bold text-charcoal/80">{skill.name}</span>
@@ -164,7 +164,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.1 }}
             whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
-            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-8 flex flex-col justify-between will-change-transform"
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-8 flex flex-col justify-between"
           >
             <div>
               <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
@@ -192,7 +192,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.15 }}
             whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
-            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-all duration-250 lg:col-span-4 flex flex-col justify-between will-change-transform"
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-4 flex flex-col justify-between"
           >
             <div>
               <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
@@ -212,7 +212,7 @@ function Skills() {
                       key={sIdx}
                       whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                       transition={{ duration: 0.25 }}
-                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-all duration-250"
+                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-transform duration-250"
                     >
                       <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
                       <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>

@@ -56,7 +56,7 @@ function ProjectCard({
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
       whileHover={{ y: -4 }}
-      className="group relative p-6 sm:p-8 bg-warm-white border border-muted-brown/15 rounded-3xl shadow-xs hover:shadow-md hover:border-muted-brown/25 transition-all duration-300 overflow-hidden will-change-transform"
+      className="group relative p-6 sm:p-8 bg-warm-white border border-muted-brown/15 rounded-3xl shadow-xs hover:shadow-md hover:border-muted-brown/25 transition-[box-shadow,border-color] duration-300 overflow-hidden"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -85,7 +85,7 @@ function ProjectCard({
                 return (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-md bg-soft-cream/45 border border-muted-brown/5 text-charcoal/80 font-sans font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-3xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-md bg-soft-cream/45 border border-muted-brown/5 text-charcoal/80 font-sans font-semibold transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-3xs"
                   >
                     {icon}
                     <span>{tech}</span>
@@ -102,7 +102,7 @@ function ProjectCard({
                 href={websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-[transform,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-3xs"
               >
                 <Globe className="w-3.5 h-3.5" /> Live Demo
               </a>
@@ -112,7 +112,7 @@ function ProjectCard({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5 hover:shadow-3xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl border border-muted-brown/20 bg-warm-white text-charcoal hover:bg-soft-cream/35 hover:border-muted-brown/30 transition-[transform,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-3xs"
               >
                 <Code2 className="w-3.5 h-3.5" /> GitHub Repository
               </a>
@@ -121,12 +121,12 @@ function ProjectCard({
         </div>
 
         {/* Right Column: Premium Showcase (~40% width) */}
-        <div className="lg:col-span-5 order-1 lg:order-2 p-3 lg:p-4 rounded-2xl bg-soft-cream/35 border border-muted-brown/10 flex flex-col items-center justify-center shadow-xs group-hover:border-muted-brown/20 transition-all duration-300 w-full relative min-h-[220px] lg:min-h-0">
+        <div className="lg:col-span-5 order-1 lg:order-2 p-3 lg:p-4 rounded-2xl bg-soft-cream/35 border border-muted-brown/10 flex flex-col items-center justify-center shadow-xs group-hover:border-muted-brown/20 transition-colors duration-300 w-full relative min-h-[220px] lg:min-h-0">
 
           {image ? (
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Desktop Browser Frame */}
-              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-all duration-500 group-hover:shadow-md">
+              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-shadow duration-500 group-hover:shadow-md">
                 {/* Browser Header Bar */}
                 <div className="h-6 bg-soft-cream/70 border-b border-charcoal/5 px-2 flex items-center gap-1.5 flex-shrink-0">
                   <div className="w-1.5 h-1.5 rounded-full bg-charcoal/20" />
@@ -142,7 +142,7 @@ function ProjectCard({
                       alt={title}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-contain object-center opacity-95 transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-105"
+                      className="object-contain object-center opacity-95 transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                     />
                   </div>
                 </div>
@@ -151,7 +151,7 @@ function ProjectCard({
           ) : id === "daily-brew" ? (
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Terminal / Architecture Preview Frame */}
-              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-all duration-500 group-hover:shadow-md">
+              <div className="relative w-full aspect-[16/10] rounded-[14px] border border-charcoal/10 bg-warm-white shadow-sm overflow-hidden flex flex-col transition-shadow duration-500 group-hover:shadow-md">
                 {/* Terminal Header Bar */}
                 <div className="h-6 bg-soft-cream/70 border-b border-charcoal/5 px-2.5 flex items-center justify-between flex-shrink-0">
                   <div className="flex items-center gap-1.5">

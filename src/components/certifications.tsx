@@ -87,7 +87,7 @@ function Certifications() {
                 tabIndex={0}
                 role="button"
                 aria-label={`View certificate for ${cert.title}`}
-                className="p-6 bg-warm-white border border-muted-brown/10 rounded-xl shadow-xs hover:shadow-sm hover:border-subtle-gold/20 transition-all duration-300 flex flex-col justify-between group relative cursor-pointer focus-visible:outline-2 focus-visible:outline-subtle-gold"
+                className="p-6 bg-warm-white border border-muted-brown/10 rounded-xl shadow-xs hover:shadow-sm hover:border-subtle-gold/20 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between group relative cursor-pointer focus-visible:outline-2 focus-visible:outline-subtle-gold"
               >
                 <div>
                   <h4 className="text-base font-bold text-charcoal mb-4 group-hover:text-muted-brown transition-colors">

@@ -113,7 +113,7 @@ function Projects() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-all duration-300 ${
+                className={`px-4 py-1.5 text-xs font-semibold rounded-full border transition-colors duration-300 ${
                   activeCategory === cat.id
                     ? "bg-charcoal border-charcoal text-warm-beige shadow-sm"
                     : "bg-warm-white border-muted-brown/15 text-charcoal/70 hover:border-muted-brown/30"
@@ -160,7 +160,7 @@ function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="p-6 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-sm hover:shadow-md hover:border-muted-brown/20 transition-all duration-300 flex flex-col justify-between"
+                  className="p-6 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-sm hover:shadow-md hover:border-muted-brown/20 transition-[box-shadow,border-color] duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">

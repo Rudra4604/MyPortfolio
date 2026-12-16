@@ -69,7 +69,7 @@ function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 whileHover={{ y: -4 }}
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-all duration-300 flex flex-col justify-between min-h-[148px] will-change-transform"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-[border-color,box-shadow] duration-300 flex flex-col justify-between min-h-[148px]"
               >
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Target className="w-4.5 h-4.5" />
@@ -89,7 +89,7 @@ function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
                 whileHover={{ y: -4 }}
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-all duration-300 flex flex-col justify-between min-h-[148px] will-change-transform"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-[border-color,box-shadow] duration-300 flex flex-col justify-between min-h-[148px]"
               >
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <BookOpen className="w-4.5 h-4.5" />
@@ -109,7 +109,7 @@ function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 whileHover={{ y: -4 }}
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-all duration-300 flex flex-col justify-between min-h-[148px] will-change-transform"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-[border-color,box-shadow] duration-300 flex flex-col justify-between min-h-[148px]"
               >
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Zap className="w-4.5 h-4.5" />
@@ -129,7 +129,7 @@ function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.4 }}
                 whileHover={{ y: -4 }}
-                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-all duration-300 flex flex-col justify-between min-h-[148px] will-change-transform"
+                className="p-4 bg-warm-white border border-muted-brown/10 rounded-2xl shadow-xs space-y-2 hover:border-subtle-gold/30 hover:shadow-sm transition-[border-color,box-shadow] duration-300 flex flex-col justify-between min-h-[148px]"
               >
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Compass className="w-4.5 h-4.5" />
@@ -169,7 +169,7 @@ function About() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "-100px" }}
                       transition={{ duration: 0.6, delay: index * 0.1 }}
-                      className="relative pl-10 sm:pl-12 group will-change-transform"
+                      className="relative pl-10 sm:pl-12 group"
                     >
                       {/* Circle Node on Timeline - Centers perfectly with line (left-0.5 = 2px, sm:left-1.5 = 6px) */}
                       <div className="absolute left-0.5 sm:left-1.5 top-1.5 w-6 h-6 rounded-full border border-muted-brown/20 bg-warm-white flex items-center justify-center group-hover:border-subtle-gold transition-colors duration-300">

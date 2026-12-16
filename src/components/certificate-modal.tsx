@@ -251,7 +251,7 @@ export default function CertificateModal({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ type: "spring", duration: 0.4, bounce: 0.15 }}
-          className="relative w-full max-w-4xl bg-warm-beige border border-muted-brown/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] md:max-h-[90vh] z-10 noise-bg"
+          className="relative w-full max-w-4xl bg-warm-beige border border-muted-brown/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] md:max-h-[90vh] z-10"
         >
           {/* Header */}
           <div className="px-6 py-4 border-b border-muted-brown/10 flex items-center justify-between bg-warm-white/70 backdrop-blur-xs">

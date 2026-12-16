@@ -27,23 +27,36 @@ function Navbar() {
     // Calculate initial offsets after a short delay to ensure DOM is fully layout-ed
     const timer = setTimeout(calculateOffsets, 200);
 
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    let ticking = false;
+    let rafId: number | null = null;
+
+    const updateScrollState = () => {
+      ticking = false;
+      const isScrolled = window.scrollY > 20;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
 
       const scrollPosition = window.scrollY + 200;
       for (const section of sectionOffsets) {
         if (scrollPosition >= section.top && scrollPosition < section.top + section.height) {
-          setActiveSection(section.id);
+          setActiveSection((prev) => (prev === section.id ? prev : section.id));
           break;
         }
       }
     };
 
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(updateScrollState);
+      }
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", calculateOffsets);
+    window.addEventListener("resize", calculateOffsets, { passive: true });
 
     return () => {
       clearTimeout(timer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", calculateOffsets);
     };
@@ -67,10 +80,10 @@ function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-40 py-4 transition-[background-color,box-shadow,border-color] duration-300",
         scrolled
-          ? "py-3 bg-warm-beige/80 backdrop-blur-md border-b border-muted-brown/10 shadow-sm"
-          : "py-6 bg-transparent"
+          ? "bg-warm-beige/95 border-b border-muted-brown/10 shadow-sm"
+          : "bg-transparent"
       )}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">

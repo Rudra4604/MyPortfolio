@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} scroll-smooth`}>
-      <body className="font-sans antialiased bg-warm-beige text-charcoal noise-bg min-h-screen">
+      <body className="font-sans antialiased bg-warm-beige text-charcoal min-h-screen">
         {children}
       </body>
     </html>

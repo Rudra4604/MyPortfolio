@@ -12,7 +12,9 @@ function WireframeGlobe() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isVisible = true;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
 
@@ -47,15 +49,11 @@ function WireframeGlobe() {
       { lat: -0.6, lon: -2.8, size: 5, pulse: 1.5, speed: 0.035 },
     ];
 
-    // Tracking mouse movements for interactive tilt
+    // Tracking mouse movements using viewport coordinates (avoids getBoundingClientRect reflows)
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      // Calculate normalized offset from center (-0.5 to 0.5)
-      const dx = (x - width / 2) / width;
-      const dy = (y - height / 2) / height;
+      if (!isVisible || document.hidden) return;
+      const dx = Math.max(-0.5, Math.min(0.5, e.clientX / (window.innerWidth || 1) - 0.5));
+      const dy = Math.max(-0.5, Math.min(0.5, e.clientY / (window.innerHeight || 1) - 0.5));
 
       // Adjust target angles (subtle rotation/tilt)
       targetAngleY = dx * 0.8;
@@ -91,8 +89,36 @@ function WireframeGlobe() {
       };
     };
 
+    const drawNode = (pos: { x: number; y: number; z: number }, node: GlobeNode, pulseFactor: number) => {
+      const baseOpacity = pos.z > 0
+        ? 0.3 + (pos.z / radius) * 0.5
+        : 0.3 - (Math.abs(pos.z) / radius) * 0.3;
+
+      if (baseOpacity <= 0.02) return;
+
+      // Outer pulsing ring
+      const ringRadius = node.size * (1.2 + Math.abs(pulseFactor) * 1.5);
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, ringRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(197, 168, 128, ${baseOpacity * 0.45})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Inner glowing dot
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, node.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(197, 168, 128, ${baseOpacity})`;
+      ctx.fill();
+
+      // Tiny dot core
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, node.size * 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+    };
+
     // Render loop
-    const animate = () => {
+    const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
       // Smoothly interpolate current angles to target angles
@@ -101,124 +127,114 @@ function WireframeGlobe() {
 
       const latitudeRings = 9;
       const longitudeRings = 12;
-      const pointsPerRing = 50;
+      const pointsPerRing = 26;
 
-      // List of elements to draw (lines and points), sorted by Z-index for 3D depth rendering
-      interface DrawItem {
-        z: number;
-        draw: () => void;
-      }
-      const drawItems: DrawItem[] = [];
-
-      // 1. Generate Latitude Lines
-      for (let i = 1; i < latitudeRings; i++) {
-        const latAngle = (Math.PI * i) / latitudeRings - Math.PI / 2;
-        
-        // Push segments of the ring as individual drawable items
-        for (let j = 0; j < pointsPerRing; j++) {
-          const lon1 = (Math.PI * 2 * j) / pointsPerRing;
-          const lon2 = (Math.PI * 2 * (j + 1)) / pointsPerRing;
-
-          const p1 = project(latAngle, lon1);
-          const p2 = project(latAngle, lon2);
-          const avgZ = (p1.z + p2.z) / 2;
-
-          drawItems.push({
-            z: avgZ,
-            draw: () => {
-              // Depth-based opacity: front is darker/more visible, back is faint
-              const opacity = p1.z > 0
-                ? 0.15 + (p1.z / radius) * 0.12
-                : 0.15 - (Math.abs(p1.z) / radius) * 0.11;
-
-              if (opacity <= 0.01) return;
-              ctx.beginPath();
-              ctx.moveTo(p1.x, p1.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(109, 95, 84, ${opacity})`;
-              ctx.lineWidth = p1.z > 0 ? 0.75 : 0.45;
-              ctx.stroke();
-            }
-          });
-        }
-      }
-
-      // 2. Generate Longitude Lines
-      for (let i = 0; i < longitudeRings; i++) {
-        const lonAngle = (Math.PI * 2 * i) / longitudeRings;
-
-        for (let j = 0; j < pointsPerRing; j++) {
-          const lat1 = (Math.PI * j) / pointsPerRing - Math.PI / 2;
-          const lat2 = (Math.PI * (j + 1)) / pointsPerRing - Math.PI / 2;
-
-          const p1 = project(lat1, lonAngle);
-          const p2 = project(lat2, lonAngle);
-          const avgZ = (p1.z + p2.z) / 2;
-
-          drawItems.push({
-            z: avgZ,
-            draw: () => {
-              const opacity = p1.z > 0
-                ? 0.14 + (p1.z / radius) * 0.12
-                : 0.14 - (Math.abs(p1.z) / radius) * 0.11;
-
-              if (opacity <= 0.01) return;
-              ctx.beginPath();
-              ctx.moveTo(p1.x, p1.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(109, 95, 84, ${opacity})`;
-              ctx.lineWidth = p1.z > 0 ? 0.75 : 0.45;
-              ctx.stroke();
-            }
-          });
-        }
-      }
-
-      // 3. Generate Pulsing Target Nodes
-      nodes.forEach((node) => {
-        const pos = project(node.lat, node.lon);
+      // Project nodes once and draw back-hemisphere nodes first
+      const projectedNodes = nodes.map((node) => {
         node.pulse = (node.pulse + node.speed) % (Math.PI * 2);
-        const pulseFactor = Math.sin(node.pulse);
-
-        drawItems.push({
-          z: pos.z,
-          draw: () => {
-            // Render only front nodes or fade them if they are behind
-            const baseOpacity = pos.z > 0
-              ? 0.3 + (pos.z / radius) * 0.5
-              : 0.3 - (Math.abs(pos.z) / radius) * 0.3;
-
-            if (baseOpacity <= 0.02) return;
-
-            // Outer pulsing ring
-            const ringRadius = node.size * (1.2 + Math.abs(pulseFactor) * 1.5);
-            ctx.beginPath();
-            ctx.arc(pos.x, pos.y, ringRadius, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(197, 168, 128, ${baseOpacity * 0.45})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            // Inner glowing dot
-            ctx.beginPath();
-            ctx.arc(pos.x, pos.y, node.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(197, 168, 128, ${baseOpacity})`;
-            ctx.fill();
-
-            // Tiny dot core
-            ctx.beginPath();
-            ctx.arc(pos.x, pos.y, node.size * 0.4, 0, Math.PI * 2);
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fill();
-          }
-        });
+        return {
+          node,
+          pos: project(node.lat, node.lon),
+          pulseFactor: Math.sin(node.pulse),
+        };
       });
 
-      // 4. Sort and Draw all items by Z-depth (painter's algorithm)
-      drawItems.sort((a, b) => a.z - b.z);
-      drawItems.forEach((item) => item.draw());
+      for (let k = 0; k < projectedNodes.length; k++) {
+        const item = projectedNodes[k];
+        if (item.pos.z <= 0) drawNode(item.pos, item.node, item.pulseFactor);
+      }
 
+      // Batch wireframe segments into 2 paths (back vs front) to avoid per-segment strokes & allocations
+      const drawWireframePass = (frontPass: boolean) => {
+        ctx.beginPath();
+        ctx.strokeStyle = frontPass ? "rgba(109, 95, 84, 0.22)" : "rgba(109, 95, 84, 0.08)";
+        ctx.lineWidth = frontPass ? 0.75 : 0.45;
+
+        // 1. Latitude Rings
+        for (let i = 1; i < latitudeRings; i++) {
+          const latAngle = (Math.PI * i) / latitudeRings - Math.PI / 2;
+          for (let j = 0; j < pointsPerRing; j++) {
+            const lon1 = (Math.PI * 2 * j) / pointsPerRing;
+            const lon2 = (Math.PI * 2 * (j + 1)) / pointsPerRing;
+            const p1 = project(latAngle, lon1);
+            const p2 = project(latAngle, lon2);
+            const isFront = p1.z + p2.z > 0;
+            if (isFront === frontPass) {
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+            }
+          }
+        }
+
+        // 2. Longitude Rings
+        for (let i = 0; i < longitudeRings; i++) {
+          const lonAngle = (Math.PI * 2 * i) / longitudeRings;
+          for (let j = 0; j < pointsPerRing; j++) {
+            const lat1 = (Math.PI * j) / pointsPerRing - Math.PI / 2;
+            const lat2 = (Math.PI * (j + 1)) / pointsPerRing - Math.PI / 2;
+            const p1 = project(lat1, lonAngle);
+            const p2 = project(lat2, lonAngle);
+            const isFront = p1.z + p2.z > 0;
+            if (isFront === frontPass) {
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+            }
+          }
+        }
+
+        ctx.stroke();
+      };
+
+      drawWireframePass(false);
+      drawWireframePass(true);
+
+      // Draw front-hemisphere nodes on top
+      for (let k = 0; k < projectedNodes.length; k++) {
+        const item = projectedNodes[k];
+        if (item.pos.z > 0) drawNode(item.pos, item.node, item.pulseFactor);
+      }
+    };
+
+    const animate = () => {
+      if (!isVisible || document.hidden) {
+        animationFrameId = null;
+        return;
+      }
+      renderFrame();
       animationFrameId = requestAnimationFrame(animate);
     };
+
+    const startLoop = () => {
+      if (prefersReducedMotion) {
+        renderFrame();
+        return;
+      }
+      if (animationFrameId === null && isVisible && !document.hidden) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    const stopLoop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
 
     const handleResize = () => {
       if (!canvas) return;
@@ -229,17 +245,21 @@ function WireframeGlobe() {
       if (radius < 150) radius = 150;
       center.x = width / 2;
       center.y = height / 2;
+      if (prefersReducedMotion) renderFrame();
     };
 
     window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     // Run animation
-    animate();
+    startLoop();
 
     return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
     };
   }, []);
 
