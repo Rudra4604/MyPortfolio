@@ -13,11 +13,11 @@ import {
 } from "@/components/brand-icons";
 
 const propositions = [
-  "Building AI-powered products for real-world problems.",
-  "Engineering secure software with intelligent automation.",
+  "Building intelligent AI tools and reliable web applications.",
+  "Engineering practical software with clean architecture and applied AI.",
   "Creating production-ready web applications powered by AI.",
-  "Designing cybersecurity tools developers actually enjoy using.",
-  "Turning complex ideas into polished digital products.",
+  "Turning real-world problems into fast, user-focused software.",
+  "Designing developer-friendly AI systems that work in production.",
 ];
 
 function Hero() {
@@ -106,7 +106,7 @@ function Hero() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -15, opacity: 0 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="text-lg sm:text-2xl font-medium tracking-wide text-muted-brown"
+              className="text-lg sm:text-2xl font-semibold tracking-wide text-charcoal/85"
             >
               {propositions[currentPropIndex]}
             </motion.div>
@@ -118,10 +118,9 @@ function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="max-w-2xl text-sm sm:text-base text-charcoal/75 leading-relaxed font-sans mb-8 text-balance"
+          className="max-w-2xl text-base sm:text-lg text-charcoal/85 leading-relaxed font-sans mb-8 text-balance"
         >
-          B.Tech Computer Science student building clean, production-grade applications.
-          <br className="hidden sm:inline" /> Focusing on the convergence of secure systems architecture, intelligent AI automation, and user-first modern web engineering.
+          4th-year B.Tech Computer Science student building clean, production-ready applications. Focused on applied AI systems, backend engineering, and user-first web development.
         </motion.p>
 
         {/* Technology Ribbon with monochrome logos */}
@@ -129,35 +128,35 @@ function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
-          className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-3 max-w-3xl mx-auto mb-10 text-[10px] sm:text-xs font-semibold tracking-wider text-charcoal/75 border-t border-b border-muted-brown/10 py-4.5 w-full uppercase"
+          className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-3 max-w-3xl mx-auto mb-10 text-xs sm:text-sm font-semibold tracking-wider text-charcoal/85 border-t border-b border-muted-brown/15 py-4.5 w-full uppercase"
         >
           <div className="flex items-center gap-1.5">
-            <PythonIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <PythonIcon className="w-3.5 h-3.5 text-charcoal/80" />
             <span>Python</span>
           </div>
           <span className="text-charcoal/20 select-none">•</span>
           <div className="flex items-center gap-1.5">
-            <JavaIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <JavaIcon className="w-3.5 h-3.5 text-charcoal/80" />
             <span>Java</span>
           </div>
           <span className="text-charcoal/20 select-none">•</span>
           <div className="flex items-center gap-1.5">
-            <JavaIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <JavaIcon className="w-3.5 h-3.5 text-charcoal/80" />
             <span>Advanced Java</span>
           </div>
           <span className="text-charcoal/20 select-none">•</span>
           <div className="flex items-center gap-1.5">
-            <CppIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <CppIcon className="w-3.5 h-3.5 text-charcoal/80" />
             <span>C++</span>
           </div>
           <span className="text-charcoal/20 select-none">•</span>
           <div className="flex items-center gap-1.5">
-            <Database className="w-3.5 h-3.5 text-charcoal/65" />
+            <Database className="w-3.5 h-3.5 text-charcoal/80" />
             <span>SQL</span>
           </div>
           <span className="text-charcoal/20 select-none">•</span>
           <div className="flex items-center gap-1.5">
-            <FlutterIcon className="w-3.5 h-3.5 text-charcoal/65" />
+            <FlutterIcon className="w-3.5 h-3.5 text-charcoal/80" />
             <span>Flutter</span>
           </div>
         </motion.div>
@@ -167,10 +166,10 @@ function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-charcoal/50 mb-12"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold tracking-wider uppercase text-charcoal/75 mb-12"
         >
-          <span>AI & Cybersecurity</span>
-          <span className="text-charcoal/20 select-none">•</span>
+          <span>AI Engineering &amp; Software Development</span>
+          <span className="text-charcoal/35 select-none">•</span>
           <span>Ahmedabad, India</span>
         </motion.div>
 

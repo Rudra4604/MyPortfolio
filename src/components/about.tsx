@@ -9,27 +9,27 @@ function About() {
       year: "2023 — 2027 (Expected)",
       title: "Bachelor of Technology in Computer Science & Engineering",
       institution: "GLS University, Ahmedabad",
-      description: "Studying core computer science disciplines including Data Structures, OOPs, DBMS, Operating Systems, and Cybersecurity.",
+      description: "Studying core computer science fundamentals including Data Structures, OOP, DBMS, Operating Systems, and Computer Networks.",
       icon: GraduationCap,
     },
     {
       year: "2024",
-      title: "Deep Dive into Artificial Intelligence & Web Architectures",
+      title: "Deep Dive into AI & Web Architectures",
       institution: "Self-Guided Projects",
-      description: "Built asynchronous Flask backend services and integrated custom classification models with modern TypeScript web apps.",
+      description: "Built Python/Flask backend services and integrated machine learning and retrieval workflows with modern web interfaces.",
       icon: Sparkles,
     },
     {
       year: "2025 — 2026",
-      title: "Building Real-World Platforms",
+      title: "Building Real-World AI & Software Systems",
       institution: "Active Project Development",
-      description: "Designed and built SecureU (security audit scanner) and AuraBeauty AI (recommendations system) with premium frontend polish.",
+      description: "Engineered Daily Brew (an IDF-weighted RAG assistant and order-support CLI) alongside AuraBeautyAI and full-stack web applications.",
       icon: Award,
     },
     {
       year: "Next Chapter",
-      title: "Continuous Learning",
-      description: "Continuing to build real-world software projects, strengthen software engineering fundamentals, and explore modern technologies through hands-on development.",
+      title: "Software Engineering & Continuous Growth",
+      description: "Preparing for software development roles by building production-grade projects, refining system design skills, and shipping practical software.",
       icon: Compass,
     },
   ];
@@ -74,10 +74,10 @@ function About() {
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Target className="w-4.5 h-4.5" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-charcoal">Current Focus</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-sans font-medium">
-                    Building full-stack web applications while strengthening skills in backend systems and AI integrations.
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-charcoal">Current Focus</h3>
+                  <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed font-sans font-medium">
+                    Building full-stack web applications and applied AI systems while strengthening backend architecture and database design.
                   </p>
                 </div>
               </motion.div>
@@ -94,10 +94,10 @@ function About() {
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <BookOpen className="w-4.5 h-4.5" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-charcoal">Currently Learning</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-sans font-medium">
-                    Mastering Data Structures, Java, SQL, Flutter, and fundamental software engineering principles.
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-charcoal">Currently Learning</h3>
+                  <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed font-sans font-medium">
+                    Mastering Data Structures &amp; Algorithms, Python backend workflows, SQL, and modern software engineering practices.
                   </p>
                 </div>
               </motion.div>
@@ -114,10 +114,10 @@ function About() {
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Zap className="w-4.5 h-4.5" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-charcoal">What Drives Me</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-sans font-medium">
-                    Solving real-world problems by building clean, reliable, and user-centric software applications.
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-charcoal">What Drives Me</h3>
+                  <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed font-sans font-medium">
+                    Solving real-world problems by shipping clean, reliable, and user-focused software applications.
                   </p>
                 </div>
               </motion.div>
@@ -134,14 +134,14 @@ function About() {
                 <div className="p-2 w-fit rounded-lg bg-soft-cream border border-muted-brown/5 text-subtle-gold">
                   <Compass className="w-4.5 h-4.5" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-charcoal">Fun Facts</h3>
-                  <p className="text-xs text-charcoal/70 leading-relaxed font-sans font-medium">
-                    • Learn best by building hands-on projects.
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-charcoal">Fun Facts</h3>
+                  <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed font-sans font-medium">
+                    • Learn best by building real, working projects.
                     <br />
-                    • Use AI tools to optimize coding workflow.
+                    • Use AI tools intentionally to accelerate workflows.
                     <br />
-                    • Favor practical engineering over theory.
+                    • Favor practical engineering over pure theory.
                   </p>
                 </div>
               </motion.div>
@@ -184,11 +184,11 @@ function About() {
                           {item.title}
                         </h4>
                         {item.institution && (
-                          <p className="text-[11px] text-charcoal/40 font-semibold font-sans">
+                          <p className="text-xs text-charcoal/60 font-semibold font-sans">
                             {item.institution}
                           </p>
                         )}
-                        <p className="text-xs sm:text-sm text-charcoal/45 leading-relaxed font-sans pt-0.5">
+                        <p className="text-sm sm:text-[15px] text-charcoal/80 leading-relaxed font-sans pt-0.5">
                           {item.description}
                         </p>
                       </div>

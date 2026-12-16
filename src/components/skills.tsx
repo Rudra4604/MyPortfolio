@@ -5,16 +5,19 @@ import {
   Database,
   Cloud,
   Brain,
-  Infinity,
   GitBranch,
   Sparkles,
   Check,
+  Code2,
+  Globe,
+  Layers,
 } from "lucide-react";
 import {
   PythonIcon,
   JavaIcon,
   CppIcon,
   FlutterIcon,
+  FlaskIcon,
 } from "@/components/brand-icons";
 
 // Custom SVG components for C and Docker logos to maintain high visual polish
@@ -42,9 +45,12 @@ function Skills() {
 
   const coreStack = [
     { name: "Python", icon: PythonIcon },
+    { name: "Flask", icon: FlaskIcon },
+    { name: "SQL / SQLite", icon: Database },
+    { name: "HTML / CSS / JS", icon: Code2 },
+    { name: "Git & GitHub", icon: GitBranch },
+    { name: "REST APIs", icon: Globe },
     { name: "Flutter", icon: FlutterIcon },
-    { name: "SQL", icon: Database },
-    { name: "Git", icon: GitBranch },
   ];
 
   const csFoundations = [
@@ -56,10 +62,10 @@ function Skills() {
   ];
 
   const learning = [
+    { name: "LLM & RAG Systems", icon: Brain },
+    { name: "System Design", icon: Layers },
     { name: "Docker", icon: DockerIcon },
-    { name: "DevOps", icon: Infinity },
-    { name: "Cloud Computing", icon: Cloud },
-    { name: "AI Fundamentals", icon: Brain },
+    { name: "Cloud Deployment", icon: Cloud },
   ];
 
   return (
@@ -74,7 +80,7 @@ function Skills() {
           <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-charcoal">
             Technical Skills
           </h2>
-          <p className="text-sm text-charcoal/60 leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed font-sans">
             Technologies and computer science fundamentals I use to build reliable software.
           </p>
         </div>
@@ -89,7 +95,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
             whileHover={{ y: -4, borderColor: "rgba(212,175,55,0.45)", boxShadow: "0 10px 20px -8px rgba(109,95,84,0.12)" }}
-            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-8 flex flex-col justify-between"
+            className="p-7 sm:p-8 bg-warm-white border border-muted-brown/10 rounded-[18px] shadow-2xs transition-[border-color,box-shadow] duration-250 lg:col-span-8 flex flex-col"
           >
             <div>
               <span className="text-[10px] text-subtle-gold font-bold uppercase tracking-widest">
@@ -98,6 +104,9 @@ function Skills() {
               <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1">
                 Programming Languages
               </h3>
+              <p className="text-sm sm:text-[15px] text-charcoal/80 mt-1.5 leading-relaxed">
+                Languages I use across backend systems, coursework, and problem solving.
+              </p>
             </div>
             
             <div className="flex flex-wrap gap-2.5 mt-6">
@@ -110,8 +119,8 @@ function Skills() {
                     transition={{ duration: 0.25 }}
                     className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-transform duration-250"
                   >
-                    <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
-                    <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
+                    <Icon className="w-4 h-4 text-charcoal/75 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium text-charcoal/90">{skill.name}</span>
                   </motion.div>
                 );
               })}
@@ -134,7 +143,7 @@ function Skills() {
               <h3 className="text-base sm:text-lg font-bold text-charcoal mt-1">
                 Core Stack
               </h3>
-              <p className="text-[11px] text-charcoal/45 mt-1 leading-snug">
+              <p className="text-sm sm:text-[15px] text-charcoal/80 mt-1.5 leading-relaxed">
                 Technologies I use most while building projects.
               </p>
             </div>
@@ -147,10 +156,10 @@ function Skills() {
                     key={sIdx}
                     whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                     transition={{ duration: 0.25 }}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-transform duration-250"
+                    className="flex items-center gap-2 px-3.5 py-2 bg-soft-cream/25 border border-subtle-gold/15 rounded-full shadow-3xs transition-transform duration-250"
                   >
-                    <Icon className="w-4 h-4 text-charcoal/65 flex-shrink-0" />
-                    <span className="text-xs font-bold text-charcoal/80">{skill.name}</span>
+                    <Icon className="w-4 h-4 text-charcoal/75 flex-shrink-0" />
+                    <span className="text-xs sm:text-sm font-medium text-charcoal/90">{skill.name}</span>
                   </motion.div>
                 );
               })}
@@ -175,9 +184,9 @@ function Skills() {
               </h3>
             </div>
             
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {csFoundations.map((item, index) => (
-                <div key={index} className="flex items-center gap-2.5 py-1 text-xs sm:text-sm text-charcoal/70 font-semibold leading-none select-none">
+                <div key={index} className="flex items-center gap-2.5 py-0.5 text-sm sm:text-[15px] text-charcoal/85 font-semibold leading-relaxed select-none">
                   <Check className="w-4 h-4 text-subtle-gold flex-shrink-0" />
                   <span>{item}</span>
                 </div>
@@ -204,7 +213,7 @@ function Skills() {
             </div>
             
             <div>
-              <div className="flex flex-wrap gap-2 mb-4">
+              <div className="flex flex-wrap gap-2.5 mb-5">
                 {learning.map((skill, sIdx) => {
                   const Icon = skill.icon;
                   return (
@@ -212,15 +221,15 @@ function Skills() {
                       key={sIdx}
                       whileHover={{ scale: 1.03, borderColor: "rgba(212,175,55,0.4)" }}
                       transition={{ duration: 0.25 }}
-                      className="flex items-center gap-2 px-3.5 py-1.5 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-transform duration-250"
+                      className="flex items-center gap-2 px-3.5 py-2 bg-warm-white border border-muted-brown/10 rounded-full shadow-3xs transition-transform duration-250"
                     >
-                      <Icon className="w-3.5 h-3.5 text-charcoal/60 flex-shrink-0" />
-                      <span className="text-xs font-semibold text-charcoal/70">{skill.name}</span>
+                      <Icon className="w-4 h-4 text-charcoal/75 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm font-medium text-charcoal/90">{skill.name}</span>
                     </motion.div>
                   );
                 })}
               </div>
-              <p className="text-[10px] sm:text-[11px] text-charcoal/45 font-medium border-t border-muted-brown/10 pt-3 leading-snug">
+              <p className="text-sm sm:text-[15px] text-charcoal/80 font-medium border-t border-muted-brown/10 pt-3.5 leading-relaxed">
                 Continuously exploring modern software engineering tools.
               </p>
             </div>
